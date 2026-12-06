@@ -320,7 +320,7 @@ table.cmp td b{font-weight:600}
 .map-legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
 .leaflet-container{background:#0a1119;font-family:Inter,sans-serif}
 /* key-free OSM tiles, inverted into a night basemap (labels stay legible) */
-#map.map-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.92) contrast(.85) saturate(.55)}
+#map.map-dark .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.72) contrast(1.08)}
 .leaflet-popup-content-wrapper{background:#0c1520;color:var(--txt);border-radius:12px;border:1px solid var(--line-2);box-shadow:var(--shadow)}
 .leaflet-popup-tip{background:#0c1520}
 .leaflet-popup-content{margin:13px 15px;font-size:.84rem;line-height:1.5}

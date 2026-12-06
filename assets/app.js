@@ -332,6 +332,7 @@
     });
     document.getElementById("map").classList.add("map-dark");
     state.layerGroup = L.layerGroup().addTo(map);
+    state.needFit = true;
     drawMap();
   }
 
@@ -351,11 +352,13 @@
     const days = daysFor(state.route);
     const geo = (window.GEO && GEO[state.route]) || {};
     const legend = [];
+    const allPts = [];
 
     days.forEach((d) => {
       const color = DAY_COLORS[d.date] || "#888";
       const pts = geo[d.date];
       if (state.layers.days && pts && !state.hiddenDays.has(d.date)) {
+        pts.forEach((pt) => allPts.push(pt));
         L.polyline(pts, { color, weight: 4, opacity: 0.85, lineCap: "round" }).addTo(state.layerGroup)
           .bindPopup(
             "<h4>Day " + d.no + " · " + esc(isoDM(d.date)) + "</h4><p>" + esc(d.title) + "</p>" +
@@ -419,6 +422,11 @@
         drawMap();
       })
     );
+
+    if (state.needFit && allPts.length) {
+      map.fitBounds(L.latLngBounds(allPts.map((p) => [p[0], p[1]])).pad(0.08), { animate: false });
+      state.needFit = false;
+    }
   }
 
   function DaysNights() {
@@ -712,6 +720,7 @@
   function setRoute(id) {
     state.route = id;
     state.hiddenDays.clear();
+    state.needFit = true;
     renderHero();
     renderStats();
     renderRoutes();
