@@ -1,0 +1,158 @@
+{
+ "kef_town>thingvellir": {
+  "km": 89.3,
+  "min_summer": 83
+ },
+ "thingvellir>geysir": {
+  "km": 60.5,
+  "min_summer": 59
+ },
+ "geysir>gullfoss": {
+  "km": 10.1,
+  "min_summer": 9
+ },
+ "gullfoss>selfoss": {
+  "km": 70.2,
+  "min_summer": 65
+ },
+ "selfoss>hella": {
+  "km": 36.5,
+  "min_summer": 33
+ },
+ "hella>seljalandsfoss": {
+  "km": 34.4,
+  "min_summer": 32
+ },
+ "seljalandsfoss>skogafoss": {
+  "km": 29.4,
+  "min_summer": 29
+ },
+ "skogafoss>solheimajokull": {
+  "km": 15.6,
+  "min_summer": 34
+ },
+ "solheimajokull>vik": {
+  "km": 26.5,
+  "min_summer": 42
+ },
+ "vik>reynisfjara": {
+  "km": 11.3,
+  "min_summer": 13
+ },
+ "vik>fjadrargljufur": {
+  "km": 68.9,
+  "min_summer": 60
+ },
+ "fjadrargljufur>skaftafell": {
+  "km": 77.8,
+  "min_summer": 68
+ },
+ "skaftafell>jokulsarlon": {
+  "km": 54.4,
+  "min_summer": 60
+ },
+ "jokulsarlon>hali": {
+  "km": 12.1,
+  "min_summer": 24
+ },
+ "hali>hofn": {
+  "km": 60.9,
+  "min_summer": 52
+ },
+ "hali>vik": {
+  "km": 197.1,
+  "min_summer": 167
+ },
+ "vik>reykjadalur": {
+  "km": 145.4,
+  "min_summer": 130
+ },
+ "reykjadalur>reykjavik": {
+  "km": 48.5,
+  "min_summer": 47
+ },
+ "reykjavik>kef_airport": {
+  "km": 49.6,
+  "min_summer": 49
+ },
+ "kef_airport>blue_lagoon": {
+  "km": 22.5,
+  "min_summer": 25
+ },
+ "kef_town>kirkjufell": {
+  "km": 223.0,
+  "min_summer": 204
+ },
+ "kirkjufell>arnarstapi": {
+  "km": 49.8,
+  "min_summer": 46
+ },
+ "arnarstapi>djupalonssandur": {
+  "km": 15.6,
+  "min_summer": 15
+ },
+ "djupalonssandur>stykkisholmur": {
+  "km": 101.7,
+  "min_summer": 88
+ },
+ "stykkisholmur>borgarnes": {
+  "km": 99.5,
+  "min_summer": 89
+ },
+ "borgarnes>hella": {
+  "km": 152.6,
+  "min_summer": 138
+ },
+ "kef_town>reykjavik": {
+  "km": 49.8,
+  "min_summer": 48
+ },
+ "borgarnes>hvammstangi": {
+  "km": 124.8,
+  "min_summer": 110
+ },
+ "hvammstangi>blonduos": {
+  "km": 59.2,
+  "min_summer": 52
+ },
+ "blonduos>akureyri": {
+  "km": 144.4,
+  "min_summer": 126
+ },
+ "akureyri>godafoss": {
+  "km": 35.6,
+  "min_summer": 36
+ },
+ "godafoss>myvatn": {
+  "km": 38.0,
+  "min_summer": 33
+ },
+ "myvatn>husavik": {
+  "km": 64.9,
+  "min_summer": 57
+ },
+ "husavik>akureyri": {
+  "km": 76.6,
+  "min_summer": 73
+ },
+ "akureyri>blonduos": {
+  "km": 144.2,
+  "min_summer": 126
+ },
+ "blonduos>borgarnes": {
+  "km": 170.8,
+  "min_summer": 147
+ },
+ "jokulsarlon>vik": {
+  "km": 190.7,
+  "min_summer": 174
+ },
+ "hofn>vik": {
+  "km": 258.1,
+  "min_summer": 219
+ },
+ "skaftafell>hali": {
+  "km": 60.8,
+  "min_summer": 53
+ }
+}
