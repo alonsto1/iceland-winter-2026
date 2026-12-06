@@ -1,219 +1,192 @@
 // Generated — local copies from Wikimedia Commons.
 window.IMG = {
  "akureyri": {
-  "url": "assets/img/akureyri.jpg",
-  "title": "File:03613 ISL Akureyri cruise vessel vapors V P.jpg"
+  "url": "assets/img/akureyri.jpg"
  },
  "arnarstapi": {
-  "url": "assets/img/arnarstapi.jpg",
-  "title": "Arnarstapi"
+  "url": "assets/img/arnarstapi.jpg"
  },
  "aurora": {
-  "url": "assets/img/aurora.jpg",
-  "title": "Aurora"
+  "url": "assets/img/aurora.jpg"
  },
  "blue_lagoon": {
-  "url": "assets/img/blue_lagoon.jpg",
-  "title": "Blue Lagoon (geothermal spa)"
+  "url": "assets/img/blue_lagoon.jpg"
  },
  "bridge_america": {
-  "url": "assets/img/bridge_america.jpg",
-  "title": "File:Bridge across continents iceland.jpg"
+  "url": "assets/img/bridge_america.jpg"
  },
  "budir": {
-  "url": "assets/img/budir.jpg",
-  "title": "File:Black Church and Mountains 2021-10-04.jpg"
+  "url": "assets/img/budir.jpg"
  },
  "dettifoss": {
-  "url": "assets/img/dettifoss.jpg",
-  "title": "Dettifoss"
+  "url": "assets/img/dettifoss.jpg"
  },
  "diamond": {
-  "url": "assets/img/diamond.jpg",
-  "title": "File:Bubbly Diamond on the Beach - Iceland.jpg"
+  "url": "assets/img/diamond.jpg"
  },
  "diamond_beach": {
-  "url": "assets/img/diamond_beach.jpg",
-  "title": "Breiðamerkursandur"
+  "url": "assets/img/diamond_beach.jpg"
  },
  "djupalonssandur": {
-  "url": "assets/img/djupalonssandur.jpg",
-  "title": "File:Djúpalónssandur.JPG"
+  "url": "assets/img/djupalonssandur.jpg"
  },
  "dverghamrar": {
-  "url": "assets/img/dverghamrar.jpg",
-  "title": "Dverghamrar"
+  "url": "assets/img/dverghamrar.jpg"
  },
  "east_fjords": {
-  "url": "assets/img/east_fjords.jpg",
-  "title": "File:Eastern Region, Iceland - panoramio (18).jpg"
+  "url": "assets/img/east_fjords.jpg"
+ },
+ "faxi": {
+  "url": "assets/img/faxi.jpg"
  },
  "fjadrargljufur": {
-  "url": "assets/img/fjadrargljufur.jpg",
-  "title": "Fjaðrárgljúfur"
+  "url": "assets/img/fjadrargljufur.jpg"
+ },
+ "fjallsarlon": {
+  "url": "assets/img/fjallsarlon.jpg"
  },
  "geysir": {
-  "url": "assets/img/geysir.jpg",
-  "title": "Geysir"
+  "url": "assets/img/geysir.jpg"
  },
  "glacier_lagoon": {
-  "url": "assets/img/glacier_lagoon.jpg",
-  "title": "Jökulsárlón"
+  "url": "assets/img/glacier_lagoon.jpg"
  },
  "glaumbaer": {
-  "url": "assets/img/glaumbaer.jpg",
-  "title": "File:Turf houses in Glaumbær open-air museum, Iceland, 20240715 1416 0882.jpg"
+  "url": "assets/img/glaumbaer.jpg"
  },
  "godafoss": {
-  "url": "assets/img/godafoss.jpg",
-  "title": "Goðafoss"
+  "url": "assets/img/godafoss.jpg"
  },
  "golden_circle": {
-  "url": "assets/img/golden_circle.jpg",
-  "title": "File:Gullfoss, Suðurland, Islandia, 2014-08-16, DD 119.JPG"
+  "url": "assets/img/golden_circle.jpg"
  },
  "gullfoss": {
-  "url": "assets/img/gullfoss.jpg",
-  "title": "Gullfoss"
+  "url": "assets/img/gullfoss.jpg"
  },
  "gunnuhver": {
-  "url": "assets/img/gunnuhver.jpg",
-  "title": "File:Gunnuhver Geothermal Area, Iceland, 20230430 1336 3611.jpg"
+  "url": "assets/img/gunnuhver.jpg"
  },
  "hallgrimskirkja": {
-  "url": "assets/img/hallgrimskirkja.jpg",
-  "title": "Hallgrímskirkja"
+  "url": "assets/img/hallgrimskirkja.jpg"
  },
  "harpa": {
-  "url": "assets/img/harpa.jpg",
-  "title": "File:Harpa harpa 01.jpg"
+  "url": "assets/img/harpa.jpg"
  },
  "hellisheidi": {
-  "url": "assets/img/hellisheidi.jpg",
-  "title": "Hellisheiði Power Station"
+  "url": "assets/img/hellisheidi.jpg"
  },
  "hero_iceland": {
-  "url": "assets/img/hero_iceland.jpg",
-  "title": "File:Iceland - 2017-02-22 - Gullfoss - 3684.jpg"
+  "url": "assets/img/hero_iceland.jpg"
  },
  "hofn": {
-  "url": "assets/img/hofn.jpg",
-  "title": "Höfn"
+  "url": "assets/img/hofn.jpg"
+ },
+ "hrunalaug": {
+  "url": "assets/img/hrunalaug.jpg"
  },
  "hveragerdi": {
-  "url": "assets/img/hveragerdi.jpg",
-  "title": "File:Hveragerdi Leirgerdur panoramic.jpg"
+  "url": "assets/img/hveragerdi.jpg"
  },
  "ice_cave": {
-  "url": "assets/img/ice_cave.jpg",
-  "title": "File:Ice cave on Olkhon island.jpg"
+  "url": "assets/img/ice_cave.jpg"
  },
  "iceland_ring_road": {
-  "url": "assets/img/iceland_ring_road.jpg",
-  "title": "File:Skjálfandafljót at Route 1.jpg"
+  "url": "assets/img/iceland_ring_road.jpg"
  },
  "jokulsarlon": {
-  "url": "assets/img/jokulsarlon.jpg",
-  "title": "Jökulsárlón"
+  "url": "assets/img/jokulsarlon.jpg"
  },
  "kerid": {
-  "url": "assets/img/kerid.jpg",
-  "title": "Kerið"
+  "url": "assets/img/kerid.jpg"
  },
  "kirkjufell": {
-  "url": "assets/img/kirkjufell.jpg",
-  "title": "Kirkjufell"
+  "url": "assets/img/kirkjufell.jpg"
  },
  "kleifarvatn": {
-  "url": "assets/img/kleifarvatn.jpg",
-  "title": "File:Lake Kleifarvatn, Iceland (41495264840).jpg"
+  "url": "assets/img/kleifarvatn.jpg"
+ },
+ "kvernufoss": {
+  "url": "assets/img/kvernufoss.jpg"
  },
  "landmannalaugar": {
-  "url": "assets/img/landmannalaugar.jpg",
-  "title": "File:Landmannalaugar in summer 2009 (13).jpg"
+  "url": "assets/img/landmannalaugar.jpg"
  },
  "langjokull": {
-  "url": "assets/img/langjokull.jpg",
-  "title": "File:Remote view of Langjökull from Road 35, Iceland, 20230501 0927 3767.jpg"
+  "url": "assets/img/langjokull.jpg"
+ },
+ "laugarvatn_fontana": {
+  "url": "assets/img/laugarvatn_fontana.jpg"
  },
  "myvatn": {
-  "url": "assets/img/myvatn.jpg",
-  "title": "File:039 Northern lights over Mývatn (Iceland) Photo by Giles Laurent.jpg"
+  "url": "assets/img/myvatn.jpg"
  },
  "myvatn_bath": {
-  "url": "assets/img/myvatn_bath.jpg",
-  "title": "File:Myvatn Nature Baths by Bruce McAdam.jpg"
+  "url": "assets/img/myvatn_bath.jpg"
  },
  "perlan": {
-  "url": "assets/img/perlan.jpg",
-  "title": "File:View From Perlan Viewing Deck.jpg"
+  "url": "assets/img/perlan.jpg"
  },
  "reykjadalur": {
-  "url": "assets/img/reykjadalur.jpg",
-  "title": "File:Hot river.jpg"
+  "url": "assets/img/reykjadalur.jpg"
  },
  "reykjavik": {
-  "url": "assets/img/reykjavik.jpg",
-  "title": "Reykjavík"
+  "url": "assets/img/reykjavik.jpg"
  },
  "reykjavik_christmas": {
-  "url": "assets/img/reykjavik_christmas.jpg",
-  "title": "File:Odinstorg Reykjavik Dec 2020.jpg"
+  "url": "assets/img/reykjavik_christmas.jpg"
  },
  "reykjavik_nye": {
-  "url": "assets/img/reykjavik_nye.jpg",
-  "title": "File:NewYearFireworks-Reykjavik.jpg"
+  "url": "assets/img/reykjavik_nye.jpg"
  },
  "reynisfjara": {
-  "url": "assets/img/reynisfjara.jpg",
-  "title": "Reynisfjara"
+  "url": "assets/img/reynisfjara.jpg"
+ },
+ "secret_lagoon": {
+  "url": "assets/img/secret_lagoon.jpg"
  },
  "seljalandsfoss": {
-  "url": "assets/img/seljalandsfoss.jpg",
-  "title": "Seljalandsfoss"
+  "url": "assets/img/seljalandsfoss.jpg"
+ },
+ "seljavallalaug": {
+  "url": "assets/img/seljavallalaug.jpg"
  },
  "seltun": {
-  "url": "assets/img/seltun.jpg",
-  "title": "File:Krýsuvík-Seltún geothermal field on 2019-07-08 photo 10.jpg"
+  "url": "assets/img/seltun.jpg"
  },
  "skaftafell": {
-  "url": "assets/img/skaftafell.jpg",
-  "title": "Skaftafell"
+  "url": "assets/img/skaftafell.jpg"
+ },
+ "skalholt": {
+  "url": "assets/img/skalholt.jpg"
  },
  "skogafoss": {
-  "url": "assets/img/skogafoss.jpg",
-  "title": "Skógafoss"
+  "url": "assets/img/skogafoss.jpg"
+ },
+ "sky_lagoon": {
+  "url": "assets/img/sky_lagoon.jpg"
  },
  "snaefellsnes": {
-  "url": "assets/img/snaefellsnes.jpg",
-  "title": "File:Snæfellsnes 2024 (0764).jpg"
+  "url": "assets/img/snaefellsnes.jpg"
  },
  "solheimajokull": {
-  "url": "assets/img/solheimajokull.jpg",
-  "title": "Sólheimajökull"
+  "url": "assets/img/solheimajokull.jpg"
  },
  "south_coast": {
-  "url": "assets/img/south_coast.jpg",
-  "title": "File:Coast of Ósar Bay, Iceland, 20230430 1150 3503.jpg"
+  "url": "assets/img/south_coast.jpg"
  },
  "stykkisholmur": {
-  "url": "assets/img/stykkisholmur.jpg",
-  "title": "File:1 aerial pano stykkishólmur 2017.jpg"
+  "url": "assets/img/stykkisholmur.jpg"
  },
  "svartifoss": {
-  "url": "assets/img/svartifoss.jpg",
-  "title": "Svartifoss"
+  "url": "assets/img/svartifoss.jpg"
  },
  "thingvellir": {
-  "url": "assets/img/thingvellir.jpg",
-  "title": "Þingvellir"
+  "url": "assets/img/thingvellir.jpg"
  },
  "vestrahorn": {
-  "url": "assets/img/vestrahorn.jpg",
-  "title": "File:Vestrahorn and Stokksnes beach in Iceland.jpg"
+  "url": "assets/img/vestrahorn.jpg"
  },
  "vik": {
-  "url": "assets/img/vik.jpg",
-  "title": "Vík í Mýrdal"
+  "url": "assets/img/vik.jpg"
  }
 };

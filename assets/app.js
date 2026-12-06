@@ -12,7 +12,7 @@
   const state = {
     route: "balanced",
     base: "dark",
-    layers: { days: true, stops: true, stays: true, alt: false },
+    layers: { days: true, stops: true, stays: true, springs: true, alt: false },
     hiddenDays: new Set(),
     filters: { q: "", type: "", day: "", route: "", weather: "" },
     stayTier: "all",
@@ -81,6 +81,16 @@
   };
   const esc = (s) =>
     String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  const SPRING_IMG = {
+    hrunalaug: "hrunalaug", seljavallalaug: "seljavallalaug", secret_lagoon: "secret_lagoon",
+    vik_pool: "vik", laugarvatn_fontana: "laugarvatn_fontana", klaustur_pool: null,
+    hofn_pool: null, sky_lagoon: "sky_lagoon", reykjadalur: "reykjadalur",
+  };
+  const PLACE_IMG = {
+    faxi: "faxi", skalholt: "skalholt", kvernufoss: "kvernufoss", fjallsarlon: "fjallsarlon",
+    hrunalaug: "hrunalaug", laugarvatn_fontana: "laugarvatn_fontana", vik_pool: "vik",
+  };
 
   function imgFor(key) {
     const v = window.IMG && IMG[key];
@@ -276,6 +286,46 @@
   function dayHTML(d) {
     const st = dayStats(d);
     const t = SUN.forDate(d.date, d.lat, d.lng);
+    const ex = (state.route === "balanced" && window.A_EXTRAS && A_EXTRAS[d.date]) || null;
+    const swaps = (ex && ex.swaps) || [];
+    const nights = (ex && ex.night) || [];
+
+    const swapHTML = swaps.length
+      ? '<div class="swap-block"><h4 class="blk-h">If the day goes wrong <span>' + swaps.length + ' swaps</span></h4><div class="swaps">' +
+        swaps
+          .map((s) => {
+            const dmin = s.min ? (s.min > 0 ? "+" : "−") + Math.abs(s.min) + " min" : "±0 min";
+            const dkm = s.km ? (s.km > 0 ? "+" : "−") + Math.abs(s.km) + " km" : "";
+            return (
+              '<div class="swap tone-' + esc(s.tone) + '">' +
+              '<div class="swap-when">' + esc(s.when) + "</div>" +
+              '<div class="swap-main"><b>' + esc(s.label) + '</b>' +
+              '<span class="swap-rep">instead of ' + esc(s.replaces) + "</span>" +
+              '<p>' + esc(s.detail) + "</p></div>" +
+              '<div class="swap-delta"><span>' + dmin + "</span>" + (dkm ? "<i>" + dkm + "</i>" : "") + "</div>" +
+              "</div>"
+            );
+          })
+          .join("") +
+        "</div></div>"
+      : "";
+
+    const nightHTML = nights.length
+      ? '<div class="swap-block night-block"><h4 class="blk-h">After dark — hot water <span>sunset ' + esc(t.sunsetStr) + '</span></h4><div class="night-grid">' +
+        nights
+          .map((n) => {
+            const p = n.id === "aurora_hali" ? null : PLACES.find((x) => x.id === n.id);
+            const name = p ? p.name : "Aurora from Hali";
+            const link = p ? ' <a href="' + navLink(p.lat, p.lng) + '" target="_blank" rel="noopener">map →</a>' : "";
+            return (
+              '<div class="night-card tone-' + esc(n.tone || "easy") + '"><div class="nc-top"><b>' + esc(name) + "</b><span>" + n.min + " min</span></div>" +
+              '<p class="he" dir="rtl">' + esc(n.why) + "</p>" + link + "</div>"
+            );
+          })
+          .join("") +
+        "</div></div>"
+      : "";
+
     const items = d.timeline
       .map((it) => {
         const cls = it.type === "drive" ? "drive" : it.type === "aurora" ? "aurora" : it.type === "meal" ? "meal" : "stop";
@@ -299,6 +349,7 @@
       '<span class="day-meta">' +
       (st.km ? "<span>drive <b>" + Math.round(st.km) + " km</b> · " + fmtH(st.winter) + " winter</span>" : "<span>no driving</span>") +
       "<span>light <b>" + esc(t.dayLength) + "</b></span>" +
+      (swaps.length ? "<span>swaps <b>" + swaps.length + "</b></span>" : "") +
       (d.depart && d.depart !== "—" ? "<span>depart <b>" + esc(d.depart) + "</b></span>" : "") +
       "</span></span>" +
       '<span class="day-right"><span class="day-sun">' + esc(t.sunriseStr) + " → " + esc(t.sunsetStr) + "</span>" +
@@ -308,6 +359,8 @@
       '<p class="he" dir="rtl" style="color:var(--dim);font-size:.9rem">' + esc(d.title_he) + "</p>" +
       daylightBar(d) +
       '<div class="tl">' + items + "</div>" +
+      swapHTML +
+      nightHTML +
       '<div class="grid-3 mini-grid">' +
       '<div class="mini warn"><h4>If the weather turns</h4><p class="he" dir="rtl">' + esc(d.fallback_he) + "</p></div>" +
       (d.aurora_he ? '<div class="mini aurora"><h4>Aurora</h4><p class="he" dir="rtl">' + esc(d.aurora_he) + "</p></div>" : "") +
@@ -417,6 +470,19 @@
         L.circleMarker([p.lat, p.lng], { radius: 6, color: "#ffb45c", weight: 2, fillColor: "#ffb45c", fillOpacity: 0.25, dashArray: "3 3" })
           .addTo(state.layerGroup)
           .bindPopup("<h4>☂ " + esc(p.name) + "</h4><p>" + esc(p.desc_en) + "</p><div class='pop-meta'>bad-weather option</div>");
+      });
+    }
+
+    if (state.layers.springs && window.HOT_SPRINGS) {
+      HOT_SPRINGS.forEach((sp) => {
+        L.marker([sp.lat, sp.lng], { icon: pinIcon("#8b7bff", "♨") })
+          .addTo(state.layerGroup)
+          .bindPopup(
+            "<h4>♨ " + esc(sp.name) + "</h4><p>" + esc(sp.town) + "</p>" +
+            '<div class="pop-meta">' + esc(sp.temp) + " · " + esc(sp.price) + "</div>" +
+            '<div class="pop-meta" style="margin-top:4px">' + esc(sp.hours) + "</div>" +
+            '<div style="margin-top:8px"><a href="' + navLink(sp.lat, sp.lng) + '" target="_blank" rel="noopener">Open in Maps →</a></div>'
+          );
       });
     }
 
@@ -554,7 +620,7 @@
     }
 
     $("#cards").innerHTML = list.map((p) => {
-      const url = imgFor(p.img);
+      const url = imgFor(p.img || PLACE_IMG[p.id]);
       const wl = p.winter === "good" ? "good" : p.winter === "guide" ? "guide" : "caution";
       const wtxt = p.winter === "good" ? "all weather" : p.winter === "guide" ? "guide required" : "ice / wind";
       const dayNos = p.days.map((dt) => {
@@ -594,6 +660,58 @@
     $("#viewpointList").innerHTML = NYE.viewpoints.map((b) => "<li><b>" + esc(b.name) + "</b> — " + esc(b.note) + "</li>").join("");
     $("#jan1List").innerHTML = NYE.jan1.map((b) => "<li><b>" + esc(b.name) + "</b> — " + esc(b.note) + "</li>").join("");
     $("#nyeBookList").innerHTML = NYE.booking.map((b) => "<li><b>" + esc(b.name) + "</b> — " + esc(b.note) + "</li>").join("");
+  }
+
+  /* ---------------- hot springs ---------------- */
+  function renderSprings() {
+    if (!window.HOT_SPRINGS) return;
+    const filters = [
+      { id: "all", label: "All" },
+      { id: "wild", label: "Wild & dark (no lights)" },
+      { id: "easy", label: "Towns & spas" },
+      { id: "vik", label: "Near Vík" },
+    ];
+    if (!state.springFilter) state.springFilter = "all";
+
+    $("#springFilters").innerHTML = filters
+      .map((f) => '<button class="chip' + (state.springFilter === f.id ? " on" : "") + '" data-spring="' + f.id + '">' + esc(f.label) + "</button>")
+      .join("");
+
+    const list = HOT_SPRINGS.filter((s) => {
+      if (state.springFilter === "wild") return s.dark >= 4;
+      if (state.springFilter === "easy") return s.tone === "easy";
+      if (state.springFilter === "vik") return /Vík|Eyjafjallajökull|Skógar/i.test(s.town);
+      return true;
+    });
+
+    $("#springsGrid").innerHTML = list
+      .map((s) => {
+        const dots = [1, 2, 3, 4, 5].map((i) => '<i class="' + (i <= s.dark ? "on" : "") + '"></i>').join("");
+        const sImg = imgFor(SPRING_IMG[s.id]);
+        return (
+          '<article class="spring tone-' + esc(s.tone) + '">' +
+          '<div class="spring-img' + (sImg ? "" : " noimg") + '" data-label="' + esc(s.name) + '">' +
+          (sImg ? '<img src="' + sImg + '" alt="' + esc(s.name) + '" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\')" />' : "") +
+          "</div>" +
+          '<div class="spring-body">' +
+          '<div class="spring-top"><h3>' + esc(s.name) + '</h3><span class="spring-temp">' + esc(s.temp) + "</span></div>" +
+          '<p class="spring-town">' + esc(s.town) + " · " + esc(s.day) + "</p>" +
+          '<div class="spring-dark"><span>darkness</span><span class="dots">' + dots + "</span></div>" +
+          '<p class="spring-desc he" dir="rtl">' + esc(s.desc_he) + "</p>" +
+          '<dl class="spring-facts"><div><dt>walk</dt><dd>' + esc(s.walk) + "</dd></div>" +
+          "<div><dt>facilities</dt><dd>" + esc(s.facilities) + "</dd></div>" +
+          "<div><dt>hours</dt><dd>" + esc(s.hours) + "</dd></div>" +
+          "<div><dt>cost</dt><dd>" + esc(s.price) + "</dd></div></dl>" +
+          '<p class="spring-tip he" dir="rtl"><b>בפועל:</b> ' + esc(s.tips_he) + "</p>" +
+          '<div class="spring-actions"><a class="btn tiny ghost" href="' + navLink(s.lat, s.lng) + '" target="_blank" rel="noopener">Map</a></div>' +
+          "</div></article>"
+        );
+      })
+      .join("");
+
+    $$("#springFilters .chip").forEach((b) =>
+      b.addEventListener("click", () => { state.springFilter = b.dataset.spring; renderSprings(); })
+    );
   }
 
   /* ---------------- essentials ---------------- */
@@ -720,7 +838,7 @@
       $("#expandAll").textContent = anyClosed ? "Collapse all" : "Expand all";
     });
 
-    ["lyrDays", "lyrStops", "lyrStays", "lyrAlt"].forEach((id) => {
+    ["lyrDays", "lyrStops", "lyrStays", "lyrSprings", "lyrAlt"].forEach((id) => {
       const el = $("#" + id);
       el.addEventListener("change", () => {
         state.layers[id.replace("lyr", "").toLowerCase()] = el.checked;
@@ -777,6 +895,7 @@
     initFilters();
     renderCards();
     renderStays();
+    renderSprings();
     renderNYE();
     renderEssentials();
     renderCost();

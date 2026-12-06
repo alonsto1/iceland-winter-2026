@@ -31,6 +31,7 @@
       <a href="#map-section">Map</a>
       <a href="#stays">Stays</a>
       <a href="#attractions">Attractions</a>
+      <a href="#springs">Hot springs</a>
       <a href="#nye">New Year</a>
       <a href="#essentials">Essentials</a>
     </nav>
@@ -147,6 +148,7 @@
             <label class="switch"><input type="checkbox" id="lyrDays" checked /><span>Daily routes</span></label>
             <label class="switch"><input type="checkbox" id="lyrStops" checked /><span>Stops</span></label>
             <label class="switch"><input type="checkbox" id="lyrStays" checked /><span>Accommodation</span></label>
+            <label class="switch"><input type="checkbox" id="lyrSprings" checked /><span>Hot springs</span></label>
             <label class="switch"><input type="checkbox" id="lyrAlt" /><span>Bad-weather alternatives</span></label>
           </div>
           <div class="map-control-group" id="mapDayToggles"></div>
@@ -202,6 +204,22 @@
       </div>
       <div class="filter-status muted small" id="filterStatus"></div>
       <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- ===== hot springs ===== -->
+  <section class="section springs" id="springs">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">06b — After dark</p>
+        <h2>Hot water, after sunset</h2>
+        <p class="sec-sub he" dir="rtl">בדצמבר השקיעה ב־15:35, וזה אומר שש שעות של חושך בכל יום. הדבר הכי טוב לעשות בהן הוא להיכנס למים חמים. ריכזתי כאן את כל הבריכות לאורך המסלול — כולל שתיים פראיות בלי חשמל ובלי אנשים, שדווקא טובות יותר בחושך.</p>
+      </div>
+      <div class="chip-row" id="springFilters"></div>
+      <div class="spring-grid" id="springsGrid"></div>
+      <div class="callout warn mt he" dir="rtl">
+        <b>כללי התנהגות במעיינות פראיים:</b> אין מצילים, אין שלטים, ולפעמים אין בעלים בשטח. לא נכנסים למים רותחים — 40°C זה הגבול העליון, ומים גופרתיים מכסים תכשיטים בשחור. לא משאירים אשפה, לא מביאים אלכוהול, ולא נכנסים כשיש זרימה חזקה. שני המקומות הפראיים במסלול (Hrunalaug, Seljavallalaug) נסגרו בעבר בגלל התנהגות — אל תהיו הסיבה הבאה.
+      </div>
     </div>
   </section>
 
@@ -368,6 +386,8 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="assets/data.js"></script>
 <script src="assets/data-extra.js"></script>
+<script src="assets/data-places-extra.js"></script>
+<script src="assets/data-route-a.js"></script>
 <script src="assets/images.js"></script>
 <script src="assets/geo.js"></script>
 <script src="assets/sun.js"></script>
