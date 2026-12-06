@@ -1,0 +1,198 @@
+{
+ "kef_town>thingvellir": {
+  "km": 89.3,
+  "min_summer": 83
+ },
+ "thingvellir>geysir": {
+  "km": 60.5,
+  "min_summer": 59
+ },
+ "geysir>gullfoss": {
+  "km": 10.1,
+  "min_summer": 9
+ },
+ "gullfoss>fludir": {
+  "km": 32.0,
+  "min_summer": 30
+ },
+ "fludir>selfoss": {
+  "km": 46.4,
+  "min_summer": 42
+ },
+ "gullfoss>selfoss": {
+  "km": 70.2,
+  "min_summer": 65
+ },
+ "selfoss>geysir": {
+  "km": 62.0,
+  "min_summer": 57
+ },
+ "geysir>fludir": {
+  "km": 24.6,
+  "min_summer": 24
+ },
+ "fludir>kerid": {
+  "km": 38.9,
+  "min_summer": 36
+ },
+ "reykjavik>thingvellir": {
+  "km": 47.0,
+  "min_summer": 45
+ },
+ "reykjavik>geysir": {
+  "km": 114.7,
+  "min_summer": 102
+ },
+ "fludir>seljalandsfoss": {
+  "km": 86.0,
+  "min_summer": 77
+ },
+ "selfoss>seljalandsfoss": {
+  "km": 70.6,
+  "min_summer": 65
+ },
+ "hvolsvollur>seljalandsfoss": {
+  "km": 22.1,
+  "min_summer": 21
+ },
+ "selfoss>hvolsvollur": {
+  "km": 49.8,
+  "min_summer": 46
+ },
+ "seljalandsfoss>skogafoss": {
+  "km": 29.4,
+  "min_summer": 29
+ },
+ "skogafoss>seljavallalaug": {
+  "km": 10.2,
+  "min_summer": 12
+ },
+ "seljavallalaug>solheimajokull": {
+  "km": 23.6,
+  "min_summer": 41
+ },
+ "skogafoss>solheimajokull": {
+  "km": 15.6,
+  "min_summer": 34
+ },
+ "solheimajokull>vik": {
+  "km": 26.5,
+  "min_summer": 42
+ },
+ "vik>solheimajokull": {
+  "km": 26.5,
+  "min_summer": 43
+ },
+ "vik>reynisfjara": {
+  "km": 11.3,
+  "min_summer": 13
+ },
+ "vik>dyrholaey": {
+  "km": 19.4,
+  "min_summer": 23
+ },
+ "vik>hvolsvollur": {
+  "km": 81.2,
+  "min_summer": 71
+ },
+ "vik>fjadrargljufur": {
+  "km": 68.9,
+  "min_summer": 60
+ },
+ "fjadrargljufur>skaftafell": {
+  "km": 77.8,
+  "min_summer": 68
+ },
+ "skaftafell>jokulsarlon": {
+  "km": 54.4,
+  "min_summer": 60
+ },
+ "jokulsarlon>hali": {
+  "km": 12.1,
+  "min_summer": 24
+ },
+ "hali>hofn": {
+  "km": 60.9,
+  "min_summer": 52
+ },
+ "hofn>vestrahorn": {
+  "km": 16.5,
+  "min_summer": 21
+ },
+ "hali>vestrahorn": {
+  "km": 70.6,
+  "min_summer": 65
+ },
+ "jokulsarlon>vestrahorn": {
+  "km": 82.7,
+  "min_summer": 88
+ },
+ "skaftafell>vik": {
+  "km": 140.1,
+  "min_summer": 119
+ },
+ "jokulsarlon>vik": {
+  "km": 190.7,
+  "min_summer": 174
+ },
+ "hali>vik": {
+  "km": 197.1,
+  "min_summer": 167
+ },
+ "hofn>vik": {
+  "km": 258.1,
+  "min_summer": 219
+ },
+ "vik>reykjavik": {
+  "km": 186.7,
+  "min_summer": 167
+ },
+ "selfoss>reykjavik": {
+  "km": 58.0,
+  "min_summer": 56
+ },
+ "hvolsvollur>reykjavik": {
+  "km": 106.8,
+  "min_summer": 98
+ },
+ "vik>reykjadalur": {
+  "km": 145.4,
+  "min_summer": 130
+ },
+ "reykjadalur>reykjavik": {
+  "km": 48.5,
+  "min_summer": 47
+ },
+ "kef_town>seltun": {
+  "km": 55.3,
+  "min_summer": 52
+ },
+ "seltun>kleifarvatn": {
+  "km": 5.2,
+  "min_summer": 6
+ },
+ "kleifarvatn>gunnuhver": {
+  "km": 48.7,
+  "min_summer": 47
+ },
+ "gunnuhver>brimketill": {
+  "km": 6.1,
+  "min_summer": 9
+ },
+ "brimketill>kef_town": {
+  "km": 32.3,
+  "min_summer": 30
+ },
+ "kef_town>hveragerdi": {
+  "km": 85.2,
+  "min_summer": 79
+ },
+ "hveragerdi>selfoss": {
+  "km": 14.0,
+  "min_summer": 15
+ },
+ "reykjavik>kef_airport": {
+  "km": 49.6,
+  "min_summer": 49
+ }
+}
