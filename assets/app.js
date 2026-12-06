@@ -73,6 +73,58 @@
     };
   }
 
+  const nextDay = (iso) => {
+    const d = new Date(iso + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().slice(0, 10);
+  };
+
+  /** Consecutive runs of nights for a stay, within the currently selected route. */
+  const BASE_ALIAS = { Hnappavellir: "Hali", "Höfðabrekka": "Vík", Hellnar: "Hellnar" };
+  function baseMatches(base, town) {
+    const t = (BASE_ALIAS[town] || town).toLowerCase();
+    const b = String(base || "").toLowerCase();
+    return b.includes(t) || t.includes(b);
+  }
+
+  function stayRuns(stay) {
+    // Only the nights this route actually spends in that town — not every
+    // night the property is listed for across all routes.
+    const active = new Set(
+      daysFor(state.route)
+        .filter((d) => d.base && d.base !== "—" && baseMatches(d.base, stay.town))
+        .map((d) => d.date)
+    );
+    const nights = stay.nights.filter((n) => active.has(n) && n !== "2027-01-01").sort();
+    const runs = [];
+    let cur = null;
+    nights.forEach((n) => {
+      if (cur && nextDay(cur.out) === n) { cur.out = n; cur.n += 1; }
+      else { cur = { in: n, out: n, n: 1 }; runs.push(cur); }
+    });
+    return runs;
+  }
+
+  // Deep links carry the real dates so the user lands on live availability, not a
+  // generic search. No scraping: Booking answers non-browser clients with a 202
+  // challenge, Airbnb serves a captcha, and both forbid it in their terms.
+  function bookingUrl(stay, cin, cout) {
+    const p = new URLSearchParams({
+      ss: stay.name + ", " + stay.town,
+      checkin: cin, checkout: cout,
+      group_adults: "2", no_rooms: "1",
+      selected_currency: "EUR", lang: "en-gb",
+    });
+    if (stay.flex) p.set("nflt", "fc=1");
+    return "https://www.booking.com/searchresults.html?" + p.toString();
+  }
+
+  function airbnbUrl(town, cin, cout) {
+    const place = town.replace(/\s+/g, "-") + "--Iceland";
+    const p = new URLSearchParams({ checkin: cin, checkout: cout, adults: "2", currency: "EUR" });
+    return "https://www.airbnb.com/s/" + encodeURIComponent(place) + "/homes?" + p.toString();
+  }
+
   const isoDow = (iso) =>
     new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" });
   const isoDM = (iso) => {
@@ -556,9 +608,22 @@
           (s.tier === "comfort" ? '<span class="stay-badge">comfort</span>' : "") +
           (s.flex ? '<span class="stay-badge flex">free cancellation</span>' : '<span class="stay-badge rigid">non-refundable likely</span>') +
           '<p class="stay-notes he" dir="rtl">' + esc(s.note_he) + "</p>" +
-          '<div class="stay-actions"><a class="btn tiny ghost" href="https://www.booking.com/searchresults.html?ss=' +
-          encodeURIComponent(s.booking) + '" target="_blank" rel="noopener">Availability</a>' +
-          '<a class="btn tiny ghost" href="' + navLink(s.lat, s.lng) + '" target="_blank" rel="noopener">Map</a></div></div>'
+          '<div class="stay-runs">' +
+          (stayRuns(s).length
+            ? stayRuns(s).map((r) => {
+                const cout = nextDay(r.out);
+                return (
+                  '<div class="run"><span class="run-dates">' + esc(isoDM(r.in)) + " → " + esc(isoDM(cout)) +
+                  ' <i>' + r.n + "n</i></span>" +
+                  '<span class="run-links">' +
+                  '<a class="btn tiny ghost" href="' + bookingUrl(s, r.in, cout) + '" target="_blank" rel="noopener">Booking ↗</a>' +
+                  '<a class="btn tiny ghost" href="' + airbnbUrl(s.town, r.in, cout) + '" target="_blank" rel="noopener">Airbnb ↗</a>' +
+                  "</span></div>"
+                );
+              }).join("")
+            : '<span class="muted tiny">not used on this route</span>') +
+          "</div>" +
+          '<div class="stay-actions"><a class="btn tiny ghost" href="' + navLink(s.lat, s.lng) + '" target="_blank" rel="noopener">Map</a></div></div>'
         ).join("") +
         "</div></section>"
       );
