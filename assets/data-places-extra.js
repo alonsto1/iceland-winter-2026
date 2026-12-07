@@ -152,3 +152,13 @@ window.PLACES.push(
     tips_he: "רלוונטי רק אם ישנים בהופן במקום בהאלי. 60 ק״מ נוספים לכל כיוון.",
   },
 );
+
+/* Höfn alternative that actually exists in the booking API — the Hali Country
+   Hotel is direct-booking only, so it must not wear Höfn's price tag. */
+window.STAYS.push({
+  id: "hofn1", name: "Höfn – Berjaya Iceland Hotels", town: "Höfn",
+  lat: 64.2490, lng: -15.2080, tier: "comfort", lo: 190, hi: 265,
+  nights: ["2026-12-28", "2026-12-29"], flex: true,
+  note_he: "האופציה הגדולה והמסודרת בהופן, 60 ק״מ מהאלי. יש מסעדה, חניה ושירותים נורמליים — שווה את הנסיעה אם האלי מלא.",
+  booking: "Berjaya Hofn",
+});

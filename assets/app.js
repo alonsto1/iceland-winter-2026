@@ -604,37 +604,55 @@
     );
   }
 
+  const BASE_TOWN = { "Vík í Mýrdal": "Vík", "Keflavík": "Keflavík", "Flúðir": "Flúðir", "Hali": "Hali", "Reykjavík": "Reykjavík" };
+  const TOWN_BACKUPS = { "Flúðir": ["Selfoss", "Hella"], "Hali": ["Höfn"] };
+  const BACKUP_NOTE = { "Selfoss": "20 min from Flúðir", "Hella": "30 min from Flúðir", "Höfn": "60 km east of Hali" };
+
+  /** Consecutive nights with the same base = one booking block. */
+  function routeStayBlocks() {
+    const days = daysFor(state.route).filter((d) => d.base && d.base !== "—" && d.date !== "2027-01-01");
+    const blocks = [];
+    let cur = null;
+    days.forEach((d) => {
+      if (cur && cur.base === d.base && nextDay(cur.out) === d.date) {
+        cur.out = d.date;
+        cur.n += 1;
+      } else {
+        cur = { base: d.base, town: BASE_TOWN[d.base] || d.base, in: d.date, out: d.date, n: 1 };
+        blocks.push(cur);
+      }
+    });
+    return blocks;
+  }
+
   function renderLiveSummary() {
     const box = $("#liveBox");
     if (!box) return;
     if (!window.PRICES) { box.innerHTML = ""; return; }
 
-    // For every night the route actually sleeps somewhere, find the cheapest
-    // room in that town that covers that exact night — including properties
-    // booked as a multi-night run.
-    const nights = daysFor(state.route).filter((d) => d.base && d.base !== "—" && d.date !== "2027-01-01" && !BOOKED_NIGHTS.has(d.date));
+    const blocks = routeStayBlocks().filter((b) => !BOOKED_NIGHTS.has(b.in));
+    const totalNights = blocks.reduce((a, b) => a + b.n, 0);
     let covered = 0;
     let total = 0;
-    nights.forEach((d) => {
-      const town = d.base.split(" ")[0].toLowerCase();
+
+    blocks.forEach((b) => {
+      const cout = nextDay(b.out);
+      const towns = [b.town].concat(TOWN_BACKUPS[b.town] || []);
       let best = null;
-      STAYS.filter((s) => s.town.toLowerCase().includes(town) && s.nights.includes(d.date)).forEach((s) => {
-        const h = window.PRICES.hotels[s.id];
-        if (!h || !h.rates) return;
-        Object.keys(h.rates).forEach((k) => {
-          const v = h.rates[k];
-          if (!v || v.error || !v.perNight) return;
-          const [cin, cout] = k.split("|");
-          if (d.date >= cin && d.date < cout && (best === null || v.perNight < best)) best = v.perNight;
-        });
+      STAYS.filter((s) => towns.indexOf(s.town) !== -1).forEach((s) => {
+        const p = livePrice(s.id, b.in, cout);
+        if (p && (best === null || p.perNight < best)) best = p.perNight;
       });
-      if (best !== null) { covered += 1; total += best; }
+      if (best !== null) {
+        covered += b.n;
+        total += best * b.n;
+      }
     });
 
     box.innerHTML =
       '<div class="live-inner"><div class="live-badge">LIVE</div><div class="live-text">' +
-      "<b>" + covered + " of " + nights.length + " nights priced right now</b>" +
-      "<span>Cheapest double room found: <b>€" + Math.round(total).toLocaleString("en-US") +
+      "<b>" + covered + " of " + totalNights + " nights priced right now</b>" +
+      "<span>Cheapest double room per block: <b>€" + Math.round(total).toLocaleString("en-US") +
       "</b> for those " + covered + " night(s), " + esc(PRICES.occupancy) + ". Checked " + esc(PRICES.checkedAt) + ".</span>" +
       '<span class="live-warn">Sandbox inventory via ' + esc(PRICES.source) +
       ". Indicative only — confirm before booking. Vík rates look roughly double typical winter pricing, and Hali Country Hotel is not in the inventory (Höfn shown instead).</span>" +
@@ -643,56 +661,57 @@
 
   function renderStays() {
     renderLiveSummary();
-    const dates = new Set(daysFor(state.route).map((d) => d.date));
-    const list = STAYS.filter((s) => !isBookedStay(s) && s.nights.some((n) => dates.has(n)));
-    const towns = [];
-    list.forEach((s) => { if (!towns.includes(s.town)) towns.push(s.town); });
+    const blocks = routeStayBlocks();
+    const visible = blocks.filter((b) => !BOOKED_NIGHTS.has(b.in));
 
     $("#stayFilters").innerHTML = ["all", "budget", "mid", "comfort"]
       .map((t) => '<button class="chip' + (state.stayTier === t ? " on" : "") + '" data-tier="' + t + '">' +
         (t === "all" ? "All price ranges" : t.charAt(0).toUpperCase() + t.slice(1)) + "</button>").join("");
 
-    const shown = list.filter((s) => state.stayTier === "all" || s.tier === state.stayTier);
-    $("#stayCount").textContent = shown.length + " options · " + new Set(shown.map((s) => s.town)).size + " locations";
+    const bookedCount = blocks.length - visible.length;
+    $("#stayCount").textContent =
+      visible.length + " booking block(s) · " + visible.reduce((a, b) => a + b.n, 0) + " nights to book" +
+      (bookedCount ? " · " + bookedCount + " night(s) already booked" : "");
 
-    $("#stayGroups").innerHTML = towns.map((town) => {
-      const items = shown.filter((s) => s.town === town);
+    $("#stayGroups").innerHTML = visible.map((b) => {
+      const cout = nextDay(b.out);
+      const towns = [b.town].concat(TOWN_BACKUPS[b.town] || []);
+      let items = STAYS.filter((s) => towns.indexOf(s.town) !== -1);
+      if (state.stayTier !== "all") items = items.filter((s) => s.tier === state.stayTier);
+      items = items.slice().sort((a, c) => (a.town === b.town ? 0 : 1) - (c.town === b.town ? 0 : 1));
+
       if (!items.length) return "";
-      const nights = items[0].nights.filter((n) => dates.has(n));
-      return (
-        '<section><div class="stay-group-head"><h3>' + esc(town) + "</h3><span>" +
-        nights.map((n) => esc(isoDM(n))).join(" · ") + " · " + nights.length + " night(s) · " + items.length + " options</span></div>" +
-        '<div class="stay-grid">' +
-        items.map((s) =>
+
+      const cards = items.map((s) => {
+        const isBackup = s.town !== b.town;
+        return (
           '<div class="stay-card"><div class="stay-top"><h4>' + esc(s.name) + "</h4>" +
           '<span class="stay-price">€' + s.lo + "–" + s.hi + "</span></div>" +
           (s.tier === "comfort" ? '<span class="stay-badge">comfort</span>' : "") +
           (s.flex ? '<span class="stay-badge flex">free cancellation</span>' : '<span class="stay-badge rigid">non-refundable likely</span>') +
+          (isBackup ? '<span class="stay-badge backup">backup · ' + esc(BACKUP_NOTE[s.town] || s.town) + "</span>" : "") +
           '<p class="stay-notes he" dir="rtl">' + esc(s.note_he) + "</p>" +
-          '<div class="stay-runs">' +
-          (stayRuns(s).length
-            ? stayRuns(s).map((r) => {
-                const cout = nextDay(r.out);
-                return (
-                  '<div class="run"><span class="run-dates">' + esc(isoDM(r.in)) + " → " + esc(isoDM(cout)) +
-                  ' <i>' + r.n + "n</i></span>" +
-                  liveBadge(s, r.in, cout) +
-                  '<span class="run-links">' +
-                  '<a class="btn tiny ghost" href="' + bookingUrl(s, r.in, cout) + '" target="_blank" rel="noopener">Booking ↗</a>' +
-                  '<a class="btn tiny ghost" href="' + airbnbUrl(s.town, r.in, cout) + '" target="_blank" rel="noopener">Airbnb ↗</a>' +
-                  "</span></div>"
-                );
-              }).join("")
-            : '<span class="muted tiny">not used on this route</span>') +
-          "</div>" +
+          '<div class="stay-runs"><div class="run">' +
+          '<span class="run-dates">' + esc(isoDM(b.in)) + " → " + esc(isoDM(cout)) + " <i>" + b.n + "n</i></span>" +
+          liveBadge(s, b.in, cout) +
+          '<span class="run-links">' +
+          '<a class="btn tiny ghost" href="' + bookingUrl(s, b.in, cout) + '" target="_blank" rel="noopener">Booking ↗</a>' +
+          '<a class="btn tiny ghost" href="' + airbnbUrl(s.town, b.in, cout) + '" target="_blank" rel="noopener">Airbnb ↗</a>' +
+          "</span></div></div>" +
           '<div class="stay-actions"><a class="btn tiny ghost" href="' + navLink(s.lat, s.lng) + '" target="_blank" rel="noopener">Map</a></div></div>'
-        ).join("") +
-        "</div></section>"
+        );
+      }).join("");
+
+      return (
+        '<section><div class="stay-group-head"><h3>' + esc(b.town) + "</h3><span>" +
+        esc(isoDM(b.in)) + " → " + esc(isoDM(cout)) + " · <b>" + b.n + (b.n > 1 ? " nights" : " night") + "</b> · " +
+        items.length + " options</span></div>" +
+        '<div class="stay-grid">' + cards + "</div></section>"
       );
     }).join("");
 
-    $$("#stayFilters .chip").forEach((b) =>
-      b.addEventListener("click", () => { state.stayTier = b.dataset.tier; renderStays(); })
+    $$("#stayFilters .chip").forEach((b2) =>
+      b2.addEventListener("click", () => { state.stayTier = b2.dataset.tier; renderStays(); })
     );
   }
 
