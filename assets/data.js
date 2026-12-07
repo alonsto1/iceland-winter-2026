@@ -134,7 +134,7 @@ const DEC31 = {
   timeline: [
     { t: "08:00", type: "drive", title: "Vík → Reykjavík", sub: "Out before dawn on purpose: an empty Route 1 beats a rushed one. Fuel in Vík — the next reliable station is Hvolsvöllur.", km: "187 km · 3h37 winter" },
     { t: "10:15", type: "stop", title: "Coffee stop · Hvolsvöllur", sub: "Ten minutes, a toilet, and a look at road.is for the last 100 km. Do not skip this — it's your only decision point of the morning." },
-    { t: "11:50", type: "stop", title: "Arrive Reykjavík — drop bags", sub: "Ask for early check-in when you booked. If the room isn't ready, leave the car and walk; you won't need it again tonight." },
+    { t: "11:50", type: "stop", title: "Arrive Reykjavík — already booked", sub: "Straight to the hotel you reserved. Leave the car; you won't need it again tonight." },
     { t: "13:00", type: "meal", title: "Lunch + last shopping", sub: "Shops close 16:00. Vínbúðin (alcohol) closes early — go before 14:00 or go without." },
     { t: "15:30", type: "stop", title: "Nap. Seriously.", sub: "The night runs to 02:00 in freezing wind. Two hours now buys four hours later." },
     { t: "19:00", type: "meal", title: "NYE dinner", sub: "Booked weeks ago. Set menus, 12,000–19,000 ISK pp." },
@@ -200,7 +200,7 @@ const A_DAYS = [
     timeline: [
       { t: "21:00", type: "stop", title: "Land at KEF", sub: "Passport control + baggage: 30–45 min in winter." },
       { t: "22:00", type: "drive", title: "Airport → Keflavík town", sub: "5 min taxi or hotel shuttle. Do not collect the car tonight.", km: "5 km · 8 min" },
-      { t: "22:30", type: "stop", title: "Check in · Hotel Berg / Aurora Hotel", sub: "Ask for a room away from the runway side." },
+      { t: "22:30", type: "stop", title: "Check in — already booked", sub: "Your reservation. Ask for a room away from the runway side; you are five minutes from the terminal." },
       { t: "23:00", type: "meal", title: "Eat before you leave the airport", sub: "On 25 December almost every kitchen in Keflavík is closed by 22:00." },
     ],
     fallback_he:

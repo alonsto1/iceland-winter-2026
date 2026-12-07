@@ -539,7 +539,7 @@
     }
 
     if (state.layers.stays) {
-      STAYS.filter((s) => s.nights.some((n) => dates.has(n))).forEach((s) => {
+      STAYS.filter((s) => !isBookedStay(s) && s.nights.some((n) => dates.has(n))).forEach((s) => {
         L.marker([s.lat, s.lng], { icon: pinIcon("#f2d16b", "🛏") })
           .addTo(state.layerGroup)
           .bindPopup(
@@ -581,6 +581,12 @@
   }
 
   /* ---------------- stays ---------------- */
+  // Nights the traveller has already booked: 25 Dec (Keflavík) and 31 Dec
+  // (Reykjavík). Properties that only cover those nights are not suggestions
+  // any more — they are done, so the site stops offering them.
+  const BOOKED_NIGHTS = new Set(["2026-12-25", "2026-12-31"]);
+  const isBookedStay = (s) => s.nights.length > 0 && s.nights.every((n) => BOOKED_NIGHTS.has(n));
+
   function livePrice(stayId, cin, cout) {
     if (!window.PRICES || !PRICES.hotels) return null;
     const h = PRICES.hotels[stayId];
@@ -606,7 +612,7 @@
     // For every night the route actually sleeps somewhere, find the cheapest
     // room in that town that covers that exact night — including properties
     // booked as a multi-night run.
-    const nights = daysFor(state.route).filter((d) => d.base && d.base !== "—" && d.date !== "2027-01-01");
+    const nights = daysFor(state.route).filter((d) => d.base && d.base !== "—" && d.date !== "2027-01-01" && !BOOKED_NIGHTS.has(d.date));
     let covered = 0;
     let total = 0;
     nights.forEach((d) => {
@@ -638,7 +644,7 @@
   function renderStays() {
     renderLiveSummary();
     const dates = new Set(daysFor(state.route).map((d) => d.date));
-    const list = STAYS.filter((s) => s.nights.some((n) => dates.has(n)));
+    const list = STAYS.filter((s) => !isBookedStay(s) && s.nights.some((n) => dates.has(n)));
     const towns = [];
     list.forEach((s) => { if (!towns.includes(s.town)) towns.push(s.town); });
 
@@ -891,7 +897,7 @@
     const s = routeStats(state.route);
     const pax = state.pax;
     const rooms = Math.ceil(pax / 2);
-    const nights = 7;
+    const nights = 7 - BOOKED_NIGHTS.size;
     const foodMult = [1, 1.15, 1.45, 1.85][state.food];
 
     const hotel = t.hotel * nights * rooms;

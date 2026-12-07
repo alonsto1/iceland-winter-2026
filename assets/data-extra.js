@@ -523,7 +523,7 @@ window.NYE = {
   ],
   booking: [
     { name: "Restaurant for 31 Dec", note: "Book by October. Many places require prepayment for NYE menus." },
-    { name: "Hotel for 31 Dec", note: "Book by August. Minimum stays are common; prices roughly double." },
+    { name: "Hotel for 31 Dec", note: "Already booked — nothing to do here." },
     { name: "Sky Lagoon / Blue Lagoon", note: "Book the slot, not just the day. 31 Dec fills up." },
     { name: "Fireworks cruise", note: "Sells out in November. Only worth it if you don't mind cold." },
     { name: "Ice cave tour", note: "Book 4–8 weeks ahead for late December. Choose free cancellation." },
