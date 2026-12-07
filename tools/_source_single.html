@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Iceland Winter Road Trip · 25 Dec 2026 – 1 Jan 2027</title>
+<meta name="description" content="Interactive winter road-trip planner for Iceland: three route alternatives, day-by-day itineraries, daylight timelines, map, stays, New Year's Eve in Reykjavík and winter safety." />
+<meta name="theme-color" content="#050b12" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2337e0c1'/%3E%3Cpath d='M4 17l5-9 3 5 2-3 3 7z' fill='%2304120f'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Heebo:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="stylesheet" href="assets/styles.css?v=20261207b" />
+</head>
+<body>
+
+<!-- ===== top bar ===== -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18l5-9 3 5 2-3 3 7z"/><circle cx="17.5" cy="5.5" r="2"/></svg>
+      </span>
+      <span class="brand-text"><b>ICELAND</b><i>winter 2026/27</i></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#overview">Overview</a>
+      <a href="#routes">Routes</a>
+      <a href="#itinerary">Itinerary</a>
+      <a href="#map-section">Map</a>
+      <a href="#stays">Stays</a>
+      <a href="#attractions">Attractions</a>
+      <a href="#springs">Hot springs</a>
+      <a href="#nye">New Year</a>
+      <a href="#essentials">Essentials</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="btn ghost small" id="routeQuick" title="Switch itinerary">Route: <b id="routeQuickName">South</b></button>
+      <button class="btn icon" id="menuBtn" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden></div>
+</header>
+
+<!-- ===== hero ===== -->
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-veil"></div>
+  <div class="hero-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Keflavík → Golden Circle → Vatnajökull → Reykjavík · 7 nights</p>
+    <h1>Chasing light<br /><em>across the ice</em></h1>
+    <p class="hero-sub he" dir="rtl">
+      תוכנית טיול חורף מלאה לאיסלנד: שלושה מסלולים חלופיים, לוח זמנים יומי שמכויל לפי שעת הזריחה והשקיעה,
+      מקומות לינה, בטיחות בכבישים, וסילבסטר ברייקיאוויק. כל מה שצריך כדי לנסוע בביטחון — ובדיוק בזמן הנכון.
+    </p>
+    <div class="hero-facts" id="heroFacts"></div>
+    <div class="hero-cta">
+      <a class="btn primary" href="#itinerary">Open the itinerary</a>
+      <a class="btn ghost" href="#routes">Compare 3 routes</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true"><span></span>scroll</div>
+</section>
+
+<main>
+  <!-- ===== overview / stats ===== -->
+  <section class="section" id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">01 — Trip at a glance</p>
+        <h2>The honest numbers</h2>
+        <p class="sec-sub he" dir="rtl">כל מספר בעמוד הזה מחושב מהטבלה עצמה — לא הוקלד ביד. אור יום ב־26 בדצמבר ברקיאוויק: 4 שעות ו־10 דקות, והוא נגמר לפני 15:35. לכן כל מסלול כאן נבנה סביב השאלה „מה אפשר להספיק באור”, ולא „מה אפשר לסמן על המפה”.</p>
+      </div>
+
+      <div class="stat-grid" id="statGrid"></div>
+
+      <div class="grid-2 mt">
+        <div class="card pad">
+          <h3 class="card-title">Daylight, hour by hour</h3>
+          <p class="muted small">Sunrise, sunset and the twilight windows that actually matter in December. Computed for each day's overnight latitude.</p>
+          <div class="daylight-chart" id="daylightChart"></div>
+          <p class="legend-note"><span class="dot dawn"></span> civil twilight <span class="dot day"></span> sun above horizon</p>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">What “winter driving time” means here</h3>
+          <p class="muted small">Every drive time is <b>summer routing × 1.3</b>, computed at load and rounded to five minutes. But one multiplier is not a safety plan — here is what the road actually does.</p>
+          <ul class="clean model" id="driveFormula"></ul>
+          <p class="callout warn he" dir="rtl">המכפיל 1.3 הוא מוסכמה לתכנון, לא מדידה. בפועל: כביש מלוח = כמעט כמו הקיץ; קרח דק בעמק מוצל = שעה נוספת; רוח של 20 מ״ש על הסנדיור = לא נוסעים. המסלול בנוי כך שביום גרוע אפשר לקצר בלי לאבד את הטיול.</p>
+        </div>
+      </div>
+
+      <div class="verdict-card mt" id="verdictCard"></div>
+    </div>
+  </section>
+
+  <!-- ===== routes ===== -->
+  <section class="section alt" id="routes">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">02 — Route alternatives</p>
+        <h2>Three ways to spend six days</h2>
+        <p class="sec-sub he" dir="rtl">שלושה מסלולים שונים באמת — לא שלוש וריאציות של אותו כביש. כולם נשארים בדרום ובמזרח: מעגל הזהב, החוף הדרומי, ואטנאייקול ולגונת הקרח. אין כאן צפון, אין סנייפלסנס, ואין הקפת האי. ההבדל ביניהם הוא כמה נוסעים, כמה זמן נשאר בחוץ, ומה מוותרים עליו.</p>
+      </div>
+
+      <div class="route-tabs" id="routeTabs" role="tablist"></div>
+      <div class="route-panel" id="routePanel"></div>
+
+      <div class="table-wrap mt">
+        <table class="cmp" id="cmpTable"></table>
+        <p class="muted tiny">Distances from live OSRM road routing (Dec 2026). Winter hours include the 1.3× factor. “Risk” weights road exposure, mountain passes and how much slack the day has.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== itinerary ===== -->
+  <section class="section" id="itinerary">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">03 — Day by day</p>
+        <h2 id="itinTitle">South Coast Classic</h2>
+        <p class="sec-sub he" dir="rtl">כל יום בנוי סביב חלון האור. בוקר: נהיגה בחושך בכביש המוכר. צהריים: האטרקציה הגדולה. אחר הצהריים: עוד עצירה קצרה, ואז הגעה לפני שהכל חשוך לגמרי. לחיצה על יום פותחת את לוח הזמנים המלא.</p>
+      </div>
+      <div class="itin-toolbar">
+        <div class="chip-row" id="itinFilters"></div>
+        <button class="btn small ghost" id="expandAll">Expand all</button>
+      </div>
+      <div class="days" id="days"></div>
+      <div class="callout info mt he" dir="rtl" id="itinFootnote"></div>
+    </div>
+  </section>
+
+  <!-- ===== map ===== -->
+  <section class="section alt" id="map-section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">04 — Map</p>
+        <h2>Everything, on one map</h2>
+        <p class="sec-sub he" dir="rtl">כל יום בצבע אחר. אפשר לכבות שכבות, להראות רק את היום הנוכחי, וללחוץ על נקודה כדי לקבל תיאור, מחיר וזמן ביקור. המפה עובדת גם בנייד — אבל שים לב: בסיגנל חלש היא עלולה להיטען לאט, אז הורד מפה לאופליין לפני היציאה.</p>
+      </div>
+      <div class="map-shell">
+        <div class="map-controls">
+          <div class="map-control-group">
+            <span class="map-label">Layers</span>
+            <label class="switch"><input type="checkbox" id="lyrDays" checked /><span>Daily routes</span></label>
+            <label class="switch"><input type="checkbox" id="lyrStops" checked /><span>Stops</span></label>
+            <label class="switch"><input type="checkbox" id="lyrStays" checked /><span>Accommodation</span></label>
+            <label class="switch"><input type="checkbox" id="lyrSprings" checked /><span>Hot springs</span></label>
+            <label class="switch"><input type="checkbox" id="lyrAlt" /><span>Bad-weather alternatives</span></label>
+          </div>
+          <div class="map-control-group" id="mapDayToggles"></div>
+          <div class="map-control-group">
+            <span class="map-label">Basemap</span>
+            <div class="seg" id="basemapSeg">
+              <button data-base="dark" class="on">Night</button>
+              <button data-base="light">Terrain</button>
+            </div>
+          </div>
+        </div>
+        <div id="map"></div>
+        <div class="map-legend" id="mapLegend"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== stays ===== -->
+  <section class="section" id="stays">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">05 — Where to sleep</p>
+        <h2>Beds, ranked by location first</h2>
+        <p class="sec-sub he" dir="rtl">בחורף, מיקום מנצח מחיר. לישון 20 דקות מהאטרקציה שווה יותר מחדר זול יותר באמצע שום מקום. המחירים הם הערכה לטווח סוף דצמבר לחדר זוגי — תמיד לאמת בהזמנה. <b>25.12 בקפלאוויק ו־31.12 ברייקיאוויק כבר סגורים</b>, ולכן הם הוסרו מההצעות.</p>
+      </div>
+      <div class="live-box" id="liveBox"></div>
+      <div class="stay-controls">
+        <div class="chip-row" id="stayFilters"></div>
+        <span class="muted small" id="stayCount"></span>
+      </div>
+      <div class="stay-groups" id="stayGroups"></div>
+      <div class="callout warn mt he" dir="rtl">
+        <b>נשארו חמישה לילות להזמין:</b> 26–27 בפלוּדיר, 27 ו־30 ב־Vík, 28–29 בהאלי או הופן. הזמינו עם ביטול חינם בכל מקום שאפשר — זה ביטוח החורף האמיתי, ושווה יותר מחדר זול ב־30 יורו.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== attractions ===== -->
+  <section class="section alt" id="attractions">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">06 — Attractions</p>
+        <h2>The full catalogue</h2>
+        <p class="sec-sub he" dir="rtl">כל מה ששווה עצירה, עם זמן ביקור ריאלי לחורף, מחיר, וקישור ניווט ישירות ל־Google Maps. הסינון לפי יום עוזר לראות מה באמת אפשר להספיק — ולא מה היה נחמד להספיק.</p>
+      </div>
+      <div class="filters" id="filters">
+        <input type="search" id="searchBox" placeholder="Search places, e.g. ice cave, Vík, waterfall…" />
+        <select id="fType"><option value="">All types</option></select>
+        <select id="fDay"><option value="">All days</option></select>
+        <select id="fRoute"><option value="">All routes</option></select>
+        <select id="fWeather"><option value="">Any winter condition</option></select>
+        <button class="btn small ghost" id="resetFilters">Reset</button>
+      </div>
+      <div class="filter-status muted small" id="filterStatus"></div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- ===== hot springs ===== -->
+  <section class="section springs" id="springs">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">06b — After dark</p>
+        <h2>Hot water, after sunset</h2>
+        <p class="sec-sub he" dir="rtl">בדצמבר השקיעה ב־15:35, וזה אומר שש שעות של חושך בכל יום. הדבר הכי טוב לעשות בהן הוא להיכנס למים חמים. ריכזתי כאן את כל הבריכות לאורך המסלול — כולל שתיים פראיות בלי חשמל ובלי אנשים, שדווקא טובות יותר בחושך.</p>
+      </div>
+      <div class="chip-row" id="springFilters"></div>
+      <div class="spring-grid" id="springsGrid"></div>
+      <div class="callout warn mt he" dir="rtl">
+        <b>כללי התנהגות במעיינות פראיים:</b> אין מצילים, אין שלטים, ולפעמים אין בעלים בשטח. לא נכנסים למים רותחים — 40°C זה הגבול העליון, ומים גופרתיים מכסים תכשיטים בשחור. לא משאירים אשפה, לא מביאים אלכוהול, ולא נכנסים כשיש זרימה חזקה. שני המקומות הפראיים במסלול (Hrunalaug, Seljavallalaug) נסגרו בעבר בגלל התנהגות — אל תהיו הסיבה הבאה.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NYE ===== -->
+  <section class="section nye" id="nye">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">07 — 31 December</p>
+        <h2>New Year’s Eve, the Icelandic way</h2>
+        <p class="sec-sub he" dir="rtl">אין זיקוקים עירוניים מסודרים. יש משהו הרבה יותר מטורף: כל העיר יורה בו־זמנית מהגגות, מהחצרות ומהגבעות. בין 23:00 לחצות השמיים מעל רייקיאוויק נדלקים מכל כיוון. זה הרגע שהטיול הזה נבנה בשבילו.</p>
+      </div>
+
+      <div class="nye-timeline" id="nyeTimeline"></div>
+
+      <div class="grid-2 mt">
+        <div class="card pad">
+          <h3 class="card-title">Bonfires — áramótabrennur</h3>
+          <p class="muted small">Free, organised by the city and neighbouring municipalities. Locations are published in the last week of December and can change.</p>
+          <ul class="clean" id="bonfireList"></ul>
+          <p class="callout info small he" dir="rtl">הבונפייר הגדולים: Geirsnef ו־Gufunes (בדרך כלל 20:30). קרוב למרכז: Ægisíða ו־Skerjafjörður. קחו taxi או לכו ברגל — חניה באזור כמעט בלתי אפשרית וב־22:00 סוגרים רחובות מרכזיים.</p>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">Where to stand at midnight</h3>
+          <ul class="clean" id="viewpointList"></ul>
+          <p class="callout warn small he" dir="rtl">הגיעו ל־Hallgrímskirkja ב־23:15, לא ב־23:55. הרחובות נסגרים לתנועה, והגבעה מתמלאת. לבשו הכל — עמידה של שעה בחוץ בלילה הזה היא מבחן רציני.</p>
+        </div>
+      </div>
+
+      <div class="grid-2 mt">
+        <div class="card pad">
+          <h3 class="card-title">1 January — airport logistics</h3>
+          <ul class="clean" id="jan1List"></ul>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">Book ahead (or don’t eat)</h3>
+          <ul class="clean" id="nyeBookList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== essentials ===== -->
+  <section class="section" id="essentials">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">08 — Essentials</p>
+        <h2>Car, roads, weather, money</h2>
+        <p class="sec-sub he" dir="rtl">הפרק הזה הוא מה שמפריד בין טיול חורף מהנה לבין טיול חורף שמסתיים בשיחת טלפון לגרר. תקראו אותו לפני היציאה, ולא בדרך.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card pad">
+          <h3 class="card-title">Rental car</h3>
+          <ul class="clean tight" id="carList"></ul>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">Road rules that catch tourists</h3>
+          <ul class="clean tight" id="rulesList"></ul>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">Live links — save these</h3>
+          <ul class="link-list" id="linkList"></ul>
+        </div>
+      </div>
+
+      <div class="grid-2 mt">
+        <div class="card pad" id="conditionsCard"></div>
+        <div class="card pad">
+          <h3 class="card-title">Bad-weather playbook</h3>
+          <p class="muted small">When the orange warning lands, the plan changes — not the destination.</p>
+          <div id="weatherPlaybook"></div>
+        </div>
+      </div>
+
+      <div class="grid-2 mt">
+        <div class="card pad">
+          <h3 class="card-title">Northern lights, realistically</h3>
+          <div id="auroraBox"></div>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">Where the numbers come from</h3>
+          <p class="muted small">A deliberate audit of this page — because the first version of it was wrong.</p>
+          <ul class="clean tight" id="auditList"></ul>
+        </div>
+      </div>
+
+      <div class="card pad mt" id="costCard">
+        <div class="cost-head">
+          <div>
+            <h3 class="card-title">What it actually costs</h3>
+            <p class="muted small">Estimates for two adults, 7 nights, December 2026 prices. Drag the controls — the numbers move.</p>
+          </div>
+          <div class="seg" id="tierSeg">
+            <button data-tier="budget">Budget</button>
+            <button data-tier="mid" class="on">Mid</button>
+            <button data-tier="comfort">Comfort</button>
+          </div>
+        </div>
+        <div class="cost-body">
+          <div class="cost-controls">
+            <label>Travelers <input type="range" id="paxRange" min="1" max="6" value="2" step="1" /><b id="paxVal">2</b></label>
+            <label>Car days <input type="range" id="carDaysRange" min="1" max="7" value="6" step="1" /><b id="carDaysVal">6</b></label>
+            <label>Eating out <input type="range" id="foodRange" min="0" max="3" value="1" step="1" /><b id="foodVal">mix</b></label>
+          </div>
+          <div class="cost-table" id="costTable"></div>
+        </div>
+      </div>
+
+      <div class="grid-2 mt">
+        <div class="card pad">
+          <h3 class="card-title">Pack for −10 °C and 25 m/s</h3>
+          <div class="pack" id="packList"></div>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">Holiday closures — the list that ruins day one</h3>
+          <ul class="clean tight" id="holidayList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== sources ===== -->
+  <section class="section alt" id="sources">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">09 — Sources & assumptions</p>
+        <h2>What is verified, what is estimated</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card pad">
+          <h3 class="card-title">Verified against sources</h3>
+          <ul class="clean tight" id="verifiedList"></ul>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">Estimates & assumptions</h3>
+          <ul class="clean tight" id="assumptionList"></ul>
+        </div>
+      </div>
+      <div class="src-links" id="srcLinks"></div>
+      <div class="card pad mt credits">
+        <h3 class="card-title">Credits & licensing</h3>
+        <p class="muted small" style="margin-bottom:.6rem">Photographs are local copies of files from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, used under their respective free licences (mostly CC BY-SA or public domain). They are resized, not altered otherwise. Map tiles &copy; OpenStreetMap contributors &copy; CARTO. Routing data &copy; OSRM / OpenStreetMap.</p>
+        <p class="muted small" style="margin:0">Daylight times are computed by a NOAA solar-position implementation (<span class="ltr">assets/sun.js</span>) — not copied from a table. Distances come from live road routing; winter durations apply a documented 1.3× factor.</p>
+      </div>
+      <p class="muted tiny mt">Built as a personal planning tool. Prices, opening hours and road status change — always re-check the live links on the day. No affiliate links; booking links are plain searches.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <b>Iceland · Winter Road Trip Planner</b>
+      <p class="muted small">25 Dec 2026 – 1 Jan 2027 · Keflavík → South Coast → Reykjavík</p>
+    </div>
+    <div class="footer-links">
+      <a href="#itinerary">Itinerary</a><a href="#map-section">Map</a><a href="#essentials">Safety</a><a href="#sources">Sources</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="assets/data.js?v=20261207b"></script>
+<script src="assets/data-extra.js?v=20261207b"></script>
+<script src="assets/data-places-extra.js?v=20261207b"></script>
+<script src="assets/data-route-a.js?v=20261207b"></script>
+<script src="assets/prices.js?v=20261207b"></script>
+<script src="assets/images.js?v=20261207b"></script>
+<script src="assets/geo.js?v=20261207b"></script>
+<script src="assets/sun.js?v=20261207b"></script>
+<script src="assets/app.js?v=20261207b"></script>
+</body>
+</html>

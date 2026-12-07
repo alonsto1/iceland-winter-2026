@@ -164,6 +164,7 @@
 
   /* ---------------- hero ---------------- */
   function renderHero() {
+    if (!$("#heroFacts")) return;
     const r = routeObj(state.route);
     const s = routeStats(state.route);
     const rvk = SUN.forDate("2026-12-26", 64.1466, -21.9123);
@@ -177,13 +178,14 @@
     $("#heroFacts").innerHTML = facts
       .map((f) => '<div class="fact"><b>' + esc(f.b) + "</b><span>" + esc(f.s) + "</span></div>")
       .join("");
-    $("#routeQuickName").textContent = r.name;
+    $("#routeQuickName") && ($("#routeQuickName").textContent = r.name);
     const bg = imgFor("aurora_iceland") || imgFor("myvatn") || imgFor("hero_iceland");
     if (bg) $("#heroBg").style.backgroundImage = "url('" + bg + "')";
   }
 
   /* ---------------- overview ---------------- */
   function renderStats() {
+    if (!$("#statGrid")) return;
     const s = routeStats(state.route);
     const first = SUN.forDate("2026-12-26", 64.1466, -21.9123);
     const last = SUN.forDate("2027-01-01", 64.1466, -21.9123);
@@ -233,6 +235,7 @@
 
   /* ---------------- routes ---------------- */
   function renderRoutes() {
+    if (!$("#routeTabs")) return;
     $("#routeTabs").innerHTML = ROUTES.map((r) => {
       const s = routeStats(r.id);
       return (
@@ -427,6 +430,7 @@
   }
 
   function renderItinerary() {
+    if (!$("#days")) return;
     const r = routeObj(state.route);
     const s = routeStats(state.route);
     $("#itinTitle").textContent = r.name + " — " + Math.round(s.tourKm) + " km over " + s.tourDays + " driving days";
@@ -456,6 +460,7 @@
   }
 
   function initMap() {
+    if (!$("#map")) return;
     if (!window.L) {
       $("#map").innerHTML = '<div style="padding:40px;color:#93a6bb">Map library failed to load. Every place still has a Google Maps link.</div>';
       return;
@@ -660,6 +665,7 @@
   }
 
   function renderStays() {
+    if (!$("#stayGroups")) return;
     renderLiveSummary();
     const blocks = routeStayBlocks();
     const visible = blocks.filter((b) => !BOOKED_NIGHTS.has(b.in));
@@ -717,6 +723,7 @@
 
   /* ---------------- attractions ---------------- */
   function initFilters() {
+    if (!$("#fType")) return;
     const types = [...new Set(PLACES.map((p) => p.type))].sort();
     $("#fType").innerHTML = '<option value="">All types</option>' +
       types.map((t) => '<option value="' + t + '">' + esc(TYPE_LABEL[t] || t) + "</option>").join("");
@@ -743,6 +750,7 @@
   }
 
   function renderCards() {
+    if (!$("#cards")) return;
     const f = state.filters;
     const q = f.q.trim().toLowerCase();
     const list = PLACES.filter((p) => {
@@ -800,6 +808,7 @@
 
   /* ---------------- NYE ---------------- */
   function renderNYE() {
+    if (!$("#nyeTimeline")) return;
     $("#nyeTimeline").innerHTML = NYE.timeline.map((s) =>
       '<div class="nye-step' + (s.hot ? " hot" : "") + '"><time>' + esc(s.t) + "</time><b>" + esc(s.title) + "</b><p>" + esc(s.body) + "</p></div>").join("");
     $("#bonfireList").innerHTML = NYE.bonfires.map((b) => "<li><b>" + esc(b.name) + "</b> — " + esc(b.note) + "</li>").join("");
@@ -810,6 +819,7 @@
 
   /* ---------------- hot springs ---------------- */
   function renderSprings() {
+    if (!$("#springsGrid")) return;
     if (!window.HOT_SPRINGS) return;
     const filters = [
       { id: "all", label: "All" },
@@ -862,6 +872,7 @@
 
   /* ---------------- essentials ---------------- */
   function renderEssentials() {
+    if (!$("#carList")) return;
     const c = ESSENTIALS.conditions;
     $("#conditionsCard").innerHTML =
       '<h3 class="card-title">Three conditions, three decisions</h3>' +
@@ -911,6 +922,7 @@
   };
 
   function renderCost() {
+    if (!$("#costTable")) return;
     const c = ESSENTIALS.costs;
     const t = c.tiers[state.tier];
     const s = routeStats(state.route);
@@ -948,49 +960,51 @@
 
   /* ---------------- nav / misc ---------------- */
   function initNav() {
-    const links = $$(".nav a");
-    const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-    const onScroll = () => {
-      $("#topbar").classList.toggle("scrolled", window.scrollY > 40);
-      let current = "";
-      sections.forEach((s) => { if (s.getBoundingClientRect().top <= 140) current = "#" + s.id; });
-      links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === current));
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    const page = document.body.dataset.page || "summary";
+    $$(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === page));
 
-    $("#menuBtn").addEventListener("click", () => {
-      const m = $("#mobileMenu");
-      m.hidden = !m.hidden;
-      $("#menuBtn").setAttribute("aria-expanded", m.hidden ? "false" : "true");
-    });
-    $("#mobileMenu").innerHTML = links.map((a) => '<a href="' + a.getAttribute("href") + '">' + a.textContent + "</a>").join("");
-    $$("#mobileMenu a").forEach((a) => a.addEventListener("click", () => ($("#mobileMenu").hidden = true)));
+    const bar = $("#topbar");
+    if (bar) {
+      const onScroll = () => bar.classList.toggle("scrolled", window.scrollY > 40);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
 
-    $("#routeQuick").addEventListener("click", () => {
-      const ids = ROUTES.map((r) => r.id);
-      const i = ids.indexOf(state.route);
-      setRoute(ids[(i + 1) % ids.length]);
-      toast("Switched to " + routeObj(state.route).name);
-    });
-
-    $("#expandAll").addEventListener("click", () => {
-      const anyClosed = $$(".day").some((d) => !d.classList.contains("open"));
-      $$(".day").forEach((d) => {
-        d.classList.toggle("open", anyClosed);
-        const h = d.querySelector(".day-head");
-        if (h) h.setAttribute("aria-expanded", anyClosed ? "true" : "false");
+    const btn = $("#menuBtn");
+    const menu = $("#mobileMenu");
+    if (btn && menu) {
+      btn.addEventListener("click", () => {
+        menu.hidden = !menu.hidden;
+        btn.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
       });
-      $("#expandAll").textContent = anyClosed ? "Collapse all" : "Expand all";
-    });
+      menu.innerHTML = $$(".nav a")
+        .map((a) => '<a href="' + a.getAttribute("href") + '">' + a.textContent + "</a>")
+        .join("");
+      $$("#mobileMenu a").forEach((a) => a.addEventListener("click", () => (menu.hidden = true)));
+    }
 
-    ["lyrDays", "lyrStops", "lyrStays", "lyrSprings", "lyrAlt"].forEach((id) => {
-      const el = $("#" + id);
-      el.addEventListener("change", () => {
-        state.layers[id.replace("lyr", "").toLowerCase()] = el.checked;
-        drawMap();
+    const expand = $("#expandAll");
+    if (expand) {
+      expand.addEventListener("click", () => {
+        const anyClosed = $$(".day").some((d) => !d.classList.contains("open"));
+        $$(".day").forEach((d) => {
+          d.classList.toggle("open", anyClosed);
+          const h = d.querySelector(".day-head");
+          if (h) h.setAttribute("aria-expanded", anyClosed ? "true" : "false");
+        });
+        expand.textContent = anyClosed ? "Collapse all" : "Expand all";
       });
-    });
+    }
+
+    [["lyrDays", "days"], ["lyrStops", "stops"], ["lyrStays", "stays"], ["lyrSprings", "springs"], ["lyrAlt", "alt"]]
+      .forEach((pair) => {
+        const el = $("#" + pair[0]);
+        if (!el) return;
+        el.addEventListener("change", () => {
+          state.layers[pair[1]] = el.checked;
+          drawMap();
+        });
+      });
 
     $$("#basemapSeg button").forEach((b) =>
       b.addEventListener("click", () => {
@@ -1004,17 +1018,23 @@
       })
     );
 
-    ["paxRange", "carDaysRange", "foodRange"].forEach((id) =>
-      $("#" + id).addEventListener("input", (e) => {
+    ["paxRange", "carDaysRange", "foodRange"].forEach((id) => {
+      const el = $("#" + id);
+      if (!el) return;
+      el.addEventListener("input", (e) => {
         const v = +e.target.value;
         if (id === "paxRange") state.pax = v;
         if (id === "carDaysRange") state.carDays = v;
         if (id === "foodRange") state.food = v;
         renderCost();
-      })
-    );
+      });
+    });
+
     $$("#tierSeg button").forEach((b) =>
-      b.addEventListener("click", () => { state.tier = b.dataset.tier; renderCost(); })
+      b.addEventListener("click", () => {
+        state.tier = b.dataset.tier;
+        renderCost();
+      })
     );
   }
 

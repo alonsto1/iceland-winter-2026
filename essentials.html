@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Essentials · Iceland Winter Road Trip</title>
+<meta name="description" content="Car hire, road rules, weather tiers, costs and packing for an Icelandic winter." />
+<meta name="theme-color" content="#050b12" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2337e0c1'/%3E%3Cpath d='M4 17l5-9 3 5 2-3 3 7z' fill='%2304120f'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Heebo:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="stylesheet" href="assets/styles.css?v=20261207c" />
+</head>
+<body data-page="essentials">
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18l5-9 3 5 2-3 3 7z"/><circle cx="17.5" cy="5.5" r="2"/></svg>
+      </span>
+      <span class="brand-text"><b>ICELAND</b><i>winter 2026/27</i></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html" data-nav="summary">Overview</a>
+      <a href="itinerary.html" data-nav="itinerary">Itinerary</a>
+      <a href="stays.html" data-nav="stays">Stays</a>
+      <a href="attractions.html" data-nav="attractions">Attractions</a>
+      <a href="springs.html" data-nav="springs">Hot springs</a>
+      <a href="nye.html" data-nav="nye">New Year</a>
+      <a href="essentials.html" data-nav="essentials">Essentials</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="btn icon" id="menuBtn" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden></div>
+</header>
+<main class="subpage">
+<section class="section" id="essentials">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">08 — Essentials</p>
+        <h2>Car, roads, weather, money</h2>
+        <p class="sec-sub he" dir="rtl">הפרק הזה הוא מה שמפריד בין טיול חורף מהנה לבין טיול חורף שמסתיים בשיחת טלפון לגרר. תקראו אותו לפני היציאה, ולא בדרך.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card pad">
+          <h3 class="card-title">Rental car</h3>
+          <ul class="clean tight" id="carList"></ul>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">Road rules that catch tourists</h3>
+          <ul class="clean tight" id="rulesList"></ul>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">Live links — save these</h3>
+          <ul class="link-list" id="linkList"></ul>
+        </div>
+      </div>
+
+      <div class="grid-2 mt">
+        <div class="card pad" id="conditionsCard"></div>
+        <div class="card pad">
+          <h3 class="card-title">Bad-weather playbook</h3>
+          <p class="muted small">When the orange warning lands, the plan changes — not the destination.</p>
+          <div id="weatherPlaybook"></div>
+        </div>
+      </div>
+
+      <div class="grid-2 mt">
+        <div class="card pad">
+          <h3 class="card-title">Northern lights, realistically</h3>
+          <div id="auroraBox"></div>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">Where the numbers come from</h3>
+          <p class="muted small">A deliberate audit of this page — because the first version of it was wrong.</p>
+          <ul class="clean tight" id="auditList"></ul>
+        </div>
+      </div>
+
+      <div class="card pad mt" id="costCard">
+        <div class="cost-head">
+          <div>
+            <h3 class="card-title">What it actually costs</h3>
+            <p class="muted small">Estimates for two adults, 7 nights, December 2026 prices. Drag the controls — the numbers move.</p>
+          </div>
+          <div class="seg" id="tierSeg">
+            <button data-tier="budget">Budget</button>
+            <button data-tier="mid" class="on">Mid</button>
+            <button data-tier="comfort">Comfort</button>
+          </div>
+        </div>
+        <div class="cost-body">
+          <div class="cost-controls">
+            <label>Travelers <input type="range" id="paxRange" min="1" max="6" value="2" step="1" /><b id="paxVal">2</b></label>
+            <label>Car days <input type="range" id="carDaysRange" min="1" max="7" value="6" step="1" /><b id="carDaysVal">6</b></label>
+            <label>Eating out <input type="range" id="foodRange" min="0" max="3" value="1" step="1" /><b id="foodVal">mix</b></label>
+          </div>
+          <div class="cost-table" id="costTable"></div>
+        </div>
+      </div>
+
+      <div class="grid-2 mt">
+        <div class="card pad">
+          <h3 class="card-title">Pack for −10 °C and 25 m/s</h3>
+          <div class="pack" id="packList"></div>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">Holiday closures — the list that ruins day one</h3>
+          <ul class="clean tight" id="holidayList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="section alt" id="sources">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">09 — Sources & assumptions</p>
+        <h2>What is verified, what is estimated</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card pad">
+          <h3 class="card-title">Verified against sources</h3>
+          <ul class="clean tight" id="verifiedList"></ul>
+        </div>
+        <div class="card pad">
+          <h3 class="card-title">Estimates & assumptions</h3>
+          <ul class="clean tight" id="assumptionList"></ul>
+        </div>
+      </div>
+      <div class="src-links" id="srcLinks"></div>
+      <div class="card pad mt credits">
+        <h3 class="card-title">Credits & licensing</h3>
+        <p class="muted small" style="margin-bottom:.6rem">Photographs are local copies of files from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, used under their respective free licences (mostly CC BY-SA or public domain). They are resized, not altered otherwise. Map tiles &copy; OpenStreetMap contributors &copy; CARTO. Routing data &copy; OSRM / OpenStreetMap.</p>
+        <p class="muted small" style="margin:0">Daylight times are computed by a NOAA solar-position implementation (<span class="ltr">assets/sun.js</span>) — not copied from a table. Distances come from live road routing; winter durations apply a documented 1.3× factor.</p>
+      </div>
+      <p class="muted tiny mt">Built as a personal planning tool. Prices, opening hours and road status change — always re-check the live links on the day. No affiliate links; booking links are plain searches.</p>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <b>Iceland · Winter Road Trip Planner</b>
+      <p class="muted small">25 Dec 2026 – 1 Jan 2027 · Keflavík → Golden Circle → South Coast → Vatnajökull → Reykjavík</p>
+    </div>
+    <div class="footer-links">
+      <a href="itinerary.html">Itinerary</a><a href="stays.html">Stays</a><a href="attractions.html">Attractions</a><a href="essentials.html">Safety</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="assets/images.js?v=20261207c"></script>
+<script src="assets/data.js?v=20261207c"></script>
+<script src="assets/site-config.js?v=20261207c"></script>
+<script src="assets/data-extra.js?v=20261207c"></script>
+<script src="assets/data-places-extra.js?v=20261207c"></script>
+<script src="assets/data-route-a.js?v=20261207c"></script>
+<script src="assets/prices.js?v=20261207c"></script>
+<script src="assets/geo.js?v=20261207c"></script>
+<script src="assets/sun.js?v=20261207c"></script>
+<script src="assets/app.js?v=20261207c"></script>
+</body>
+</html>
