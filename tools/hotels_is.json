@@ -1,0 +1,1975 @@
+{
+ "Keflavik": [
+  {
+   "id": "lp6b91e",
+   "name": "Aurora Hotel at Reykjavik-Keflavik Airport Terminal KEF",
+   "stars": 3,
+   "addr": "Blikavöllur 2",
+   "lat": 63.99833,
+   "lng": -22.629776
+  },
+  {
+   "id": "lp33296f",
+   "name": "Courtyard by Marriott Reykjavik Keflavik Airport",
+   "stars": 4,
+   "addr": "ADALGATA 60",
+   "lat": 63.998348,
+   "lng": -22.587441
+  },
+  {
+   "id": "lp2cee0",
+   "name": "Park Inn by Radisson Reykjavik Keflavík Airport",
+   "stars": 4,
+   "addr": "Hafnargata 57",
+   "lat": 64.000259,
+   "lng": -22.549267
+  },
+  {
+   "id": "lp5afb0",
+   "name": "Hotel Berg by Keflavik Airport",
+   "stars": 4,
+   "addr": "Bakkavegur 17",
+   "lat": 64.009499,
+   "lng": -22.55652
+  },
+  {
+   "id": "lp53739",
+   "name": "Konvin Hotel by Reykjavik Keflavik Airport",
+   "stars": 4,
+   "addr": "Keilisbraut 762",
+   "lat": 63.972684,
+   "lng": -22.576518
+  },
+  {
+   "id": "lp22699",
+   "name": "Hotel Keflavik by Reykjavik Keflavik Airport",
+   "stars": 4,
+   "addr": "Vatnsnesvegi 12-14",
+   "lat": 64.000362,
+   "lng": -22.546617
+  },
+  {
+   "id": "lp65575246",
+   "name": "ABC Hotel by Reykjavik Keflavik Airport",
+   "stars": 3,
+   "addr": "747 Keilisbraut",
+   "lat": 63.97308,
+   "lng": -22.57873
+  },
+  {
+   "id": "lp1b35b8",
+   "name": "Hotel Duus by Keflavik Airport",
+   "stars": 3,
+   "addr": "Duusgata 10",
+   "lat": 64.008166,
+   "lng": -22.557645
+  },
+  {
+   "id": "lp5438b",
+   "name": "Hotel Keilir by Reykjavik Keflavik Airport",
+   "stars": 3,
+   "addr": "Hafnargata 37",
+   "lat": 64.002542,
+   "lng": -22.553
+  },
+  {
+   "id": "lpc5bbb",
+   "name": "Keflavik Micro Suites",
+   "stars": 4,
+   "addr": "Hafnargata 65",
+   "lat": 63.99948,
+   "lng": -22.549602
+  },
+  {
+   "id": "lpeee6b",
+   "name": "A. Bernhard Guest House",
+   "stars": 0,
+   "addr": "Vallargata 6",
+   "lat": 64.003445,
+   "lng": -22.557727
+  },
+  {
+   "id": "lpc401b",
+   "name": "Guesthouse 1x6",
+   "stars": 0,
+   "addr": "Vesturbraut 3",
+   "lat": 64.007023,
+   "lng": -22.558746
+  },
+  {
+   "id": "lp346f37",
+   "name": "Blue Viking Guesthouse",
+   "stars": 0,
+   "addr": "10a Vesturbraut",
+   "lat": 64.008,
+   "lng": -22.56168
+  },
+  {
+   "id": "lpc4f0f",
+   "name": "Raven's Bed",
+   "stars": 0,
+   "addr": "28 Sjávargata",
+   "lat": 63.987218,
+   "lng": -22.541134
+  },
+  {
+   "id": "lp6575adbb",
+   "name": "Keflavik Luxury apartment - KLA",
+   "stars": 4,
+   "addr": "Faxabraut 55 - neðri hæð",
+   "lat": 63.996434,
+   "lng": -22.563819
+  },
+  {
+   "id": "lp6588a0ff",
+   "name": "Sól - S12 Guesthouse",
+   "stars": 0,
+   "addr": "",
+   "lat": 64.000265,
+   "lng": -22.555738
+  },
+  {
+   "id": "lp54e9d",
+   "name": "Guesthouse Keflavik by Reykjavik Keflavik Airport",
+   "stars": 2,
+   "addr": "Vatnsnesvegi 9",
+   "lat": 64.000207,
+   "lng": -22.546499
+  },
+  {
+   "id": "lp65702a47",
+   "name": "Hotel Jazz - By Keflavik Airport - Reykjavik - Iceland",
+   "stars": 3,
+   "addr": "Austurgata 13",
+   "lat": 64.002287,
+   "lng": -22.551343
+  },
+  {
+   "id": "lp65707e70",
+   "name": "Keflavik Apartments 101",
+   "stars": 4,
+   "addr": "34 Sólvallagata",
+   "lat": 63.998208,
+   "lng": -22.554276
+  },
+  {
+   "id": "lp6570bedd",
+   "name": "Studio Seven 7",
+   "stars": 3,
+   "addr": "16 Sunnubraut",
+   "lat": 63.999149,
+   "lng": -22.563151
+  },
+  {
+   "id": "lp65768d75",
+   "name": "Old Charm Apartment - Keflavík Downtown",
+   "stars": 4,
+   "addr": "9 Klapparstígur kjallari",
+   "lat": 64.0036,
+   "lng": -22.557651
+  },
+  {
+   "id": "lp8b5b1",
+   "name": "Start Keflavík Airport",
+   "stars": 0,
+   "addr": "Lindarbraut",
+   "lat": 63.967948,
+   "lng": -22.58795
+  },
+  {
+   "id": "lp6584ac39",
+   "name": "Northberg Apartments",
+   "stars": 4,
+   "addr": "18 Hafnargata 2 hæð",
+   "lat": 64.004303,
+   "lng": -22.556146
+  },
+  {
+   "id": "lp6571c1fa",
+   "name": "IQ Apartments 1",
+   "stars": 4,
+   "addr": "614 Grænásbraut",
+   "lat": 63.966442,
+   "lng": -22.583092
+  },
+  {
+   "id": "lp6571be41",
+   "name": "IQ Apartments 2",
+   "stars": 4,
+   "addr": "Grænásbraut 614",
+   "lat": 63.966442,
+   "lng": -22.583092
+  },
+  {
+   "id": "lp6567f813",
+   "name": "The Little Guesthouse Downtown - Keflavik Airport",
+   "stars": 0,
+   "addr": "42 Hafnargata",
+   "lat": 64.001998,
+   "lng": -22.55284
+  },
+  {
+   "id": "lp656d9ff5",
+   "name": "Ray of Sunshine Hafnargata",
+   "stars": 0,
+   "addr": "Hafnargata 16",
+   "lat": 64.00434,
+   "lng": -22.556196
+  },
+  {
+   "id": "lp657d8ae7",
+   "name": "KEFBED Town Center",
+   "stars": 0,
+   "addr": "76 Hafnargata",
+   "lat": 63.998466,
+   "lng": -22.549688
+  },
+  {
+   "id": "lp6561afd4",
+   "name": "Smart Luxury - Private Gym, Hot Tub & Sauna",
+   "stars": 4,
+   "addr": "8 Heiðargil",
+   "lat": 64.009849,
+   "lng": -22.574664
+  },
+  {
+   "id": "lp655d81d8",
+   "name": "KúKú Campers - Campervans",
+   "stars": 0,
+   "addr": "Klettatröð 19",
+   "lat": 63.959258,
+   "lng": -22.581194
+  },
+  {
+   "id": "lp6584baf2",
+   "name": "Guesthouse Maximilian",
+   "stars": 3,
+   "addr": "Hringbraut 60/101 down",
+   "lat": 64.004424,
+   "lng": -22.564575
+  },
+  {
+   "id": "lp657ea1dc",
+   "name": "LAVA Studio Keflavik",
+   "stars": 0,
+   "addr": "6 Elliðavellir",
+   "lat": 64.001978,
+   "lng": -22.580489
+  },
+  {
+   "id": "lp657b6418",
+   "name": "Cozy little home",
+   "stars": 0,
+   "addr": "24 Suðurgata",
+   "lat": 64.00086,
+   "lng": -22.55308
+  },
+  {
+   "id": "lp65709c47",
+   "name": "Smart Luxury - Gaming Arena, Gym, Sauna and Jacuzzi",
+   "stars": 4,
+   "addr": "8 Heiðargil",
+   "lat": 64.009761,
+   "lng": -22.574691
+  },
+  {
+   "id": "lp1ce52b",
+   "name": "B&B Guesthouse - Bed and Breakfast Keflavik Centre",
+   "stars": 2,
+   "addr": "Hringbraut 92",
+   "lat": 64.00132,
+   "lng": -22.56045
+  },
+  {
+   "id": "lp6579bbd3",
+   "name": "Apartment close to the airport",
+   "stars": 3,
+   "addr": "918 Skogarbraut Building A",
+   "lat": 63.972827,
+   "lng": -22.558158
+  },
+  {
+   "id": "lp7b69a",
+   "name": "Diamond Suites by Reykjavik Keflavik Airport",
+   "stars": 5,
+   "addr": "Vatnsesvegi 12-14",
+   "lat": 64.000349,
+   "lng": -22.546591
+  },
+  {
+   "id": "lp658194b6",
+   "name": "Keflavik Cozy Apartments",
+   "stars": 3,
+   "addr": "5 Vatnsnesvegur",
+   "lat": 64.000302,
+   "lng": -22.544611
+  },
+  {
+   "id": "lp6580def4",
+   "name": "Keflavik Cozy Apartment",
+   "stars": 3,
+   "addr": "10 Hólabraut down floor",
+   "lat": 63.997322,
+   "lng": -22.551928
+  },
+  {
+   "id": "lp655d8a78",
+   "name": "Rent Campervans",
+   "stars": 0,
+   "addr": "Flugvellir 20",
+   "lat": 63.99888,
+   "lng": -22.5807
+  },
+  {
+   "id": "lp657e42a3",
+   "name": "Blue Viking Pods",
+   "stars": 0,
+   "addr": "Grófin 8",
+   "lat": 64.008982,
+   "lng": -22.561749
+  },
+  {
+   "id": "lp65768ea3",
+   "name": "K&F Apartment",
+   "stars": 0,
+   "addr": "1 Bjarnavellir",
+   "lat": 64.00337,
+   "lng": -22.57913
+  },
+  {
+   "id": "lp658860bd",
+   "name": "Ary & Pablo Airport Stay",
+   "stars": 3,
+   "addr": "",
+   "lat": 64.00597,
+   "lng": -22.567296
+  },
+  {
+   "id": "lp6588ff96",
+   "name": "Flyers Hotel",
+   "stars": 2,
+   "addr": "",
+   "lat": 64.00148010253906,
+   "lng": -22.561161041259766
+  },
+  {
+   "id": "lp65890612",
+   "name": "Castle Inn",
+   "stars": 2,
+   "addr": "",
+   "lat": 64.0023422241211,
+   "lng": -22.552770614624023
+  }
+ ],
+ "Fludir": [
+  {
+   "id": "lp3a209",
+   "name": "The Hill Hotel at Flúðir",
+   "stars": 3,
+   "addr": "Vesturbrun 1, Fludir",
+   "lat": 64.131637,
+   "lng": -20.323548
+  },
+  {
+   "id": "lp657242c3",
+   "name": "Garður Stay Inn & Secret Lagoon included!",
+   "stars": 3,
+   "addr": "Gardur",
+   "lat": 64.137583,
+   "lng": -20.310133
+  },
+  {
+   "id": "lp6555e4d9",
+   "name": "Mosas cottages",
+   "stars": 3,
+   "addr": "",
+   "lat": 64.089464,
+   "lng": -20.432035
+  },
+  {
+   "id": "lp656d9f59",
+   "name": "Klettar - The Old Hatchery Iceland",
+   "stars": 3,
+   "addr": "Skeiða- og Gnúpverjahreppur",
+   "lat": 64.042715,
+   "lng": -20.410729
+  },
+  {
+   "id": "lp17f926",
+   "name": "Guesthouse Dalbaer",
+   "stars": 0,
+   "addr": "Dalbær 3",
+   "lat": 64.101082,
+   "lng": -20.340242
+  },
+  {
+   "id": "lp656756a1",
+   "name": "The Hill Guesthouse",
+   "stars": 3,
+   "addr": "Grund",
+   "lat": 64.131406,
+   "lng": -20.320716
+  },
+  {
+   "id": "lp65854a1d",
+   "name": "Dream",
+   "stars": 3,
+   "addr": "Ásabyggð 12",
+   "lat": 64.142609,
+   "lng": -20.316337
+  },
+  {
+   "id": "lp656f4034",
+   "name": "Golden Circle Villa - Hot Tub & Sauna",
+   "stars": 4,
+   "addr": "Móadalur",
+   "lat": 64.104492,
+   "lng": -20.401384
+  },
+  {
+   "id": "lp65878c21",
+   "name": "Efra Sel",
+   "stars": 1,
+   "addr": "",
+   "lat": 64.140526,
+   "lng": -20.359887
+  },
+  {
+   "id": "lp65756416",
+   "name": "Dalabyggd Cottages - Romantic stay by the Secret Lagoon",
+   "stars": 0,
+   "addr": "Dalabyggð 1",
+   "lat": 64.16749,
+   "lng": -20.27238
+  }
+ ],
+ "Selfoss": [
+  {
+   "id": "lp1c6d1c",
+   "name": "Hotel South Coast",
+   "stars": 3,
+   "addr": "Eyrarvegur 11-13",
+   "lat": 63.93623,
+   "lng": -21.0068
+  },
+  {
+   "id": "lpdc2bd",
+   "name": "360 Hotel & Thermal Baths",
+   "stars": 4,
+   "addr": "Mosató 3",
+   "lat": 63.93289,
+   "lng": -20.756384
+  },
+  {
+   "id": "lp714bf",
+   "name": "ION Adventure Hotel, Nesjavellir, a Member of Design Hotels",
+   "stars": 4,
+   "addr": "Nesjavellir",
+   "lat": 64.114969,
+   "lng": -21.250467
+  },
+  {
+   "id": "lpac1b6",
+   "name": "Bella Apartments & Rooms",
+   "stars": 4,
+   "addr": "Austurvegur 35",
+   "lat": 63.937264,
+   "lng": -20.991922
+  },
+  {
+   "id": "lp1db084",
+   "name": "Kerbyggd: Luxury house and cottage in golden circle",
+   "stars": 4,
+   "addr": "Kerbyggð 1",
+   "lat": 64.051782,
+   "lng": -20.866586
+  },
+  {
+   "id": "lp1e31bd",
+   "name": "Torfhús Retreat",
+   "stars": 5,
+   "addr": "Dalsholt",
+   "lat": 64.250274,
+   "lng": -20.297915
+  },
+  {
+   "id": "lp3a08a",
+   "name": "Hotel Selfoss",
+   "stars": 4,
+   "addr": "Eyravegur 2",
+   "lat": 63.937212,
+   "lng": -21.005602
+  },
+  {
+   "id": "lp656da27f",
+   "name": "Buubble Hotel-Ölvisholt",
+   "stars": 2,
+   "addr": "Ölvisholt",
+   "lat": 63.958585,
+   "lng": -20.774248
+  },
+  {
+   "id": "lpbe865",
+   "name": "Gesthus Selfoss",
+   "stars": 0,
+   "addr": "Engjavegur 56",
+   "lat": 63.933116,
+   "lng": -20.988843
+  },
+  {
+   "id": "lp703d7",
+   "name": "Minniborgir Cottages & Restaurant",
+   "stars": 3,
+   "addr": "Minni-Borg",
+   "lat": 63.931884,
+   "lng": -20.999664
+  },
+  {
+   "id": "lpb2da7",
+   "name": "Hestheimar",
+   "stars": 3,
+   "addr": "Ásahreppur",
+   "lat": 63.9021,
+   "lng": -20.52269
+  },
+  {
+   "id": "lp1ef103",
+   "name": "Heima Holiday Homes",
+   "stars": 4,
+   "addr": "Hraunvellir",
+   "lat": 63.978861,
+   "lng": -20.626904
+  },
+  {
+   "id": "lp656da14b",
+   "name": "Hotel Brú countryside",
+   "stars": 3,
+   "addr": "Brúarholt",
+   "lat": 64.100884,
+   "lng": -20.997049
+  },
+  {
+   "id": "lpb03ec",
+   "name": "Lambastadir Guesthouse",
+   "stars": 3,
+   "addr": "Lambastadir",
+   "lat": 63.945265,
+   "lng": -20.819821
+  },
+  {
+   "id": "lp36d2d4",
+   "name": "Ásahraun Guesthouse",
+   "stars": 0,
+   "addr": "Ásahraun Flóahreppi",
+   "lat": 63.964723,
+   "lng": -20.759709
+  },
+  {
+   "id": "lpc5376",
+   "name": "South Central Guesthouse",
+   "stars": 0,
+   "addr": "Blesastaðir 3",
+   "lat": 63.987303,
+   "lng": -20.550048
+  },
+  {
+   "id": "lp656fcda0",
+   "name": "Country Dream - Langholt 2",
+   "stars": 0,
+   "addr": "Langholt 2",
+   "lat": 63.977459,
+   "lng": -20.891207
+  },
+  {
+   "id": "lpcdb73",
+   "name": "River Apartments",
+   "stars": 4,
+   "addr": "Jórutún 6",
+   "lat": 63.940208,
+   "lng": -21.003103
+  },
+  {
+   "id": "lp6564fc92",
+   "name": "Thoristun Apartments",
+   "stars": 3,
+   "addr": "Thoristun 1",
+   "lat": 63.937486,
+   "lng": -21.008503
+  },
+  {
+   "id": "lp6572376c",
+   "name": "Golden Circle Domes - Lake View",
+   "stars": 0,
+   "addr": "Ljosafoss",
+   "lat": 64.098096,
+   "lng": -21.00485
+  },
+  {
+   "id": "lpda149",
+   "name": "Selfoss Hostel",
+   "stars": 0,
+   "addr": "Austurvegur 28",
+   "lat": 63.937005,
+   "lng": -20.99394
+  },
+  {
+   "id": "lpdaef4",
+   "name": "Country Dream guesthouse",
+   "stars": 3,
+   "addr": "Langholt 2",
+   "lat": 63.9771,
+   "lng": -20.8937
+  },
+  {
+   "id": "lp96e23",
+   "name": "Hotel Brú countryside",
+   "stars": 0,
+   "addr": "Efri-Bru",
+   "lat": 64.100275,
+   "lng": -21.002807
+  },
+  {
+   "id": "lp657f9b06",
+   "name": "Baksas Luxury Campers",
+   "stars": 0,
+   "addr": "Lén",
+   "lat": 63.914447,
+   "lng": -20.976738
+  },
+  {
+   "id": "lp65817864",
+   "name": "Iceland Lakeview Retreat",
+   "stars": 0,
+   "addr": "Þingvallavegur Brekkur 15",
+   "lat": 64.114462,
+   "lng": -21.021018
+  },
+  {
+   "id": "lp65847b86",
+   "name": "Bjarmaland Cottages - Laugarás",
+   "stars": 3,
+   "addr": "Bjarmaland",
+   "lat": 64.116061,
+   "lng": -20.502284
+  },
+  {
+   "id": "lp7b64f",
+   "name": "Guesthouse Garun, Skolavellir",
+   "stars": 3,
+   "addr": "Skolavellir 7",
+   "lat": 63.93576,
+   "lng": -20.99536
+  },
+  {
+   "id": "lpe059e",
+   "name": "Myri - Studio Lodge",
+   "stars": 3,
+   "addr": "Ásamýri 2",
+   "lat": 63.912097,
+   "lng": -20.975373
+  },
+  {
+   "id": "lp657c47ac",
+   "name": "Iceland Inn Cabin",
+   "stars": 4,
+   "addr": "Sandlækur",
+   "lat": 64.039252,
+   "lng": -20.418609
+  },
+  {
+   "id": "lp65752ad3",
+   "name": "Luxury Villa in Golden Circle with hot tub",
+   "stars": 4,
+   "addr": "Bústjórabyggð 7",
+   "lat": 64.044995,
+   "lng": -20.885846
+  },
+  {
+   "id": "lp6bfd8",
+   "name": "Bitra Bed & Breakfast",
+   "stars": 2,
+   "addr": "Bitruvegur Suðurlandsvegur 1",
+   "lat": 63.952364,
+   "lng": -20.729396
+  },
+  {
+   "id": "lp657b361c",
+   "name": "The Angel's House",
+   "stars": 0,
+   "addr": "Freyjustígur 4",
+   "lat": 64.065247,
+   "lng": -20.969908
+  },
+  {
+   "id": "lp1ce4b2",
+   "name": "Klettar Tower Iceland",
+   "stars": 3,
+   "addr": "Klettar",
+   "lat": 64.042696,
+   "lng": -20.410696
+  },
+  {
+   "id": "lp658221b2",
+   "name": "Urriðafoss Waterfall Apartment",
+   "stars": 4,
+   "addr": "Urriðafossvegur Lodge 2",
+   "lat": 63.925682,
+   "lng": -20.677943
+  },
+  {
+   "id": "lp65799af9",
+   "name": "Small cabin in the countryside",
+   "stars": 3,
+   "addr": "Halakot II",
+   "lat": 63.973474,
+   "lng": -20.914198
+  },
+  {
+   "id": "lp6584cf87",
+   "name": "Singasteinn guesthouse",
+   "stars": 0,
+   "addr": "Fagurgerði 5",
+   "lat": 63.938344,
+   "lng": -20.994892
+  },
+  {
+   "id": "lp65830d42",
+   "name": "Gotta Cottages",
+   "stars": 3,
+   "addr": "Þóroddstaðir",
+   "lat": 64.119129,
+   "lng": -20.703375
+  },
+  {
+   "id": "lp658120c7",
+   "name": "Thingvellir Cabin/Chalet",
+   "stars": 4,
+   "addr": "Heslilundur 7, Veiðilundur, Þingvellir",
+   "lat": 64.156679,
+   "lng": -21.036928
+  },
+  {
+   "id": "lp657dfaed",
+   "name": "Art Guesthouse Olla",
+   "stars": 0,
+   "addr": "5 Réttarholt",
+   "lat": 63.93521,
+   "lng": -20.980079
+  },
+  {
+   "id": "lp8ac97",
+   "name": "Hotel Hjardarbol",
+   "stars": 0,
+   "addr": "Hjarðarból",
+   "lat": 63.961793,
+   "lng": -21.104178
+  },
+  {
+   "id": "lp6575a9b1",
+   "name": "Cosy Cabin on the Golden Circle",
+   "stars": 3,
+   "addr": "Gunnarsbraut 7",
+   "lat": 64.25552,
+   "lng": -20.509687
+  },
+  {
+   "id": "lp65744911",
+   "name": "Giltún Warm and Scenic Cottage In The Heart of South",
+   "stars": 4,
+   "addr": "Giltún",
+   "lat": 63.975092,
+   "lng": -21.081842
+  },
+  {
+   "id": "lp52615",
+   "name": "Arctic Nature Hotel",
+   "stars": 3,
+   "addr": "Eyrarvegi 26",
+   "lat": 63.93496,
+   "lng": -21.0097
+  },
+  {
+   "id": "lp6573ec99",
+   "name": "Cabin in Lava Village with hot tub",
+   "stars": 3,
+   "addr": "Húsasund 1",
+   "lat": 64.026247,
+   "lng": -20.824773
+  },
+  {
+   "id": "lp6584e5da",
+   "name": "Fellskotshestar Guesthouse",
+   "stars": 0,
+   "addr": "Fellskot 2",
+   "lat": 64.196237,
+   "lng": -20.39628
+  },
+  {
+   "id": "lp6573b7d0",
+   "name": "Red Riding Hood Cabin On the Golden Circle Next to Kerið",
+   "stars": 4,
+   "addr": "Midheidarvegur 12",
+   "lat": 64.040205,
+   "lng": -20.931526
+  },
+  {
+   "id": "lp657f7e79",
+   "name": "LL Properties - Serene Cabin - Golden Circle",
+   "stars": 4,
+   "addr": "Óðinsstígur",
+   "lat": 64.06121,
+   "lng": -20.964528
+  },
+  {
+   "id": "lp65704cdf",
+   "name": "Gamla Húsið - The Old House",
+   "stars": 4,
+   "addr": "Kirkjugerjuhjáleiga 1",
+   "lat": 63.95535,
+   "lng": -21.093947
+  },
+  {
+   "id": "lp656a3fdf",
+   "name": "EYVÍK Cottages - Private HOT TUB!",
+   "stars": 4,
+   "addr": "Eyvík cottages",
+   "lat": 64.03877,
+   "lng": -20.706212
+  },
+  {
+   "id": "lp1b11a2",
+   "name": "Blue View Cabin 7B With private hot tub",
+   "stars": 0,
+   "addr": "Eiríksbraut 7",
+   "lat": 64.18187,
+   "lng": -20.49899
+  },
+  {
+   "id": "lp656fdded",
+   "name": "Cozy 3BR Family Home with Hot Tub & Scenic Views",
+   "stars": 3,
+   "addr": "Byggðarhorn",
+   "lat": 63.901515,
+   "lng": -21.009371
+  },
+  {
+   "id": "lp6575257b",
+   "name": "Luxurious 4BR Summerhouse with Hot Tub and Sauna",
+   "stars": 4,
+   "addr": "Vaðnesvegur",
+   "lat": 64.028916,
+   "lng": -20.849329
+  },
+  {
+   "id": "lp1f64e8",
+   "name": "Sel Guesthouse",
+   "stars": 3,
+   "addr": "Sel",
+   "lat": 64.14075,
+   "lng": -20.58831
+  },
+  {
+   "id": "lp6571e653",
+   "name": "House with a hot tub",
+   "stars": 3,
+   "addr": "Hrauntjörn 1",
+   "lat": 63.927008,
+   "lng": -20.987618
+  },
+  {
+   "id": "lp65840994",
+   "name": "Skógarkot Cottage",
+   "stars": 0,
+   "addr": "Egilsstaðir 1, Villingaholt",
+   "lat": 63.898304,
+   "lng": -20.712149
+  },
+  {
+   "id": "lp6579474d",
+   "name": "Stuðlastrengur - Luxury private villa",
+   "stars": 4,
+   "addr": "Skarð",
+   "lat": 64.052954,
+   "lng": -20.346232
+  },
+  {
+   "id": "lp655cc3bb",
+   "name": "Iceland Inn Lodge, entire place with hot tub.",
+   "stars": 4,
+   "addr": "Sandlækur 1",
+   "lat": 64.039733,
+   "lng": -20.418566
+  },
+  {
+   "id": "lp6d9f9",
+   "name": "Guesthouse Bjarney",
+   "stars": 3,
+   "addr": "Kjarrmoi 1",
+   "lat": 63.932399,
+   "lng": -21.023227
+  },
+  {
+   "id": "lp65699fce",
+   "name": "Blue Viking Luxury Cabin",
+   "stars": 0,
+   "addr": "Víðibrekka 21",
+   "lat": 64.075625,
+   "lng": -20.954627
+  },
+  {
+   "id": "lp65767383",
+   "name": "Private cottage on Golden Circle with hot tub",
+   "stars": 3,
+   "addr": "Þrívörðuás 4",
+   "lat": 64.267751,
+   "lng": -20.468592
+  }
+ ],
+ "Vik": [
+  {
+   "id": "lpcf0ea",
+   "name": "Hótel Kría",
+   "stars": 3,
+   "addr": "Sléttuvegur 12-14",
+   "lat": 63.418112,
+   "lng": -18.993516
+  },
+  {
+   "id": "lpfe1aa",
+   "name": "Vík Apartments",
+   "stars": 4,
+   "addr": "Sléttuvegur 4-8",
+   "lat": 63.418198,
+   "lng": -19.000715
+  },
+  {
+   "id": "lp55526",
+   "name": "Hotel Vík í Mýrdal",
+   "stars": 3,
+   "addr": "Klettsvegur 1-5",
+   "lat": 63.419222,
+   "lng": -18.999973
+  },
+  {
+   "id": "lp6555df6f",
+   "name": "Prestshús 2 Guesthouse",
+   "stars": 0,
+   "addr": "Prestshus 2",
+   "lat": 63.41536,
+   "lng": -19.046957
+  },
+  {
+   "id": "lp657cd3f4",
+   "name": "Black Beach Suites",
+   "stars": 4,
+   "addr": "Norður Foss",
+   "lat": 63.437773,
+   "lng": -19.060363
+  },
+  {
+   "id": "lpef0b7",
+   "name": "Hótel Búrfell",
+   "stars": 0,
+   "addr": "Steig",
+   "lat": 63.455132,
+   "lng": -19.179318
+  },
+  {
+   "id": "lp1a87f9",
+   "name": "Vík Cottages",
+   "stars": 3,
+   "addr": "Klettsvegur 3",
+   "lat": 63.419443,
+   "lng": -19.000061
+  },
+  {
+   "id": "lp6554dcf7",
+   "name": "Giljur Guesthouse",
+   "stars": 0,
+   "addr": "Giljur",
+   "lat": 63.455647,
+   "lng": -19.081016
+  },
+  {
+   "id": "lpc935c",
+   "name": "Guesthouse Carina",
+   "stars": 0,
+   "addr": "Mýrarbraut 13",
+   "lat": 63.420671,
+   "lng": -19.012152
+  },
+  {
+   "id": "lp1b1e02",
+   "name": "Skammidalur Guesthouse",
+   "stars": 0,
+   "addr": "Skammidalur",
+   "lat": 63.451258,
+   "lng": -19.101609
+  },
+  {
+   "id": "lp657b27ca",
+   "name": "The Barn",
+   "stars": 0,
+   "addr": "Norðurfoss",
+   "lat": 63.43783,
+   "lng": -19.060041
+  },
+  {
+   "id": "lp6ef03",
+   "name": "Vik Tröll Hotel by Troll",
+   "stars": 2,
+   "addr": "Vikurbraut 26",
+   "lat": 63.417713,
+   "lng": -19.013536
+  },
+  {
+   "id": "lp657aeb51",
+   "name": "Black Beach Farm",
+   "stars": 4,
+   "addr": "Þórisholt 4",
+   "lat": 63.42129,
+   "lng": -19.065442
+  },
+  {
+   "id": "lp1f7905",
+   "name": "Vík Hostel",
+   "stars": 0,
+   "addr": "Suðurvíkurvegur 5",
+   "lat": 63.423336,
+   "lng": -19.008914
+  },
+  {
+   "id": "lp657cf761",
+   "name": "Signature by Vík Apartments",
+   "stars": 4,
+   "addr": "Sléttuvegur",
+   "lat": 63.418349,
+   "lng": -19.001934
+  },
+  {
+   "id": "lp6579c8bb",
+   "name": "1908 Hostel by Tröll",
+   "stars": 0,
+   "addr": "Víkurbraut 24a",
+   "lat": 63.417999,
+   "lng": -19.013273
+  },
+  {
+   "id": "lp656757ad",
+   "name": "Guesthouse Vellir",
+   "stars": 0,
+   "addr": "Vellir, 871 Vík",
+   "lat": 63.460285,
+   "lng": -19.262009
+  },
+  {
+   "id": "lp65850f33",
+   "name": "Vellir",
+   "stars": 3,
+   "addr": "Vellir Vellir",
+   "lat": 63.460334,
+   "lng": -19.264423
+  },
+  {
+   "id": "lp18e528",
+   "name": "Dream Guesthouse",
+   "stars": 0,
+   "addr": "Víkurbraut 10",
+   "lat": 63.41905,
+   "lng": -19.00953
+  }
+ ],
+ "Hali": [],
+ "Hofn": [
+  {
+   "id": "lp6b0a1",
+   "name": "Höfn - Berjaya Iceland Hotels",
+   "stars": 0,
+   "addr": "Ranarslod 3",
+   "lat": 64.249499,
+   "lng": -15.207621
+  },
+  {
+   "id": "lpafa24",
+   "name": "Hotel Höfn",
+   "stars": 3,
+   "addr": "Vikurbraut 20",
+   "lat": 64.257342,
+   "lng": -15.212583
+  },
+  {
+   "id": "lpcf549",
+   "name": "Hotel Jökull",
+   "stars": 3,
+   "addr": "Nesjum",
+   "lat": 64.312877,
+   "lng": -15.231122
+  },
+  {
+   "id": "lpb0564",
+   "name": "Lilja Guesthouse",
+   "stars": 3,
+   "addr": "Holabrekka",
+   "lat": 64.298806,
+   "lng": -15.418368
+  },
+  {
+   "id": "lpcaa18",
+   "name": "Milk Factory",
+   "stars": 3,
+   "addr": "Dalbraut 2",
+   "lat": 64.263484,
+   "lng": -15.202958
+  },
+  {
+   "id": "lp10ccb3",
+   "name": "Skýjaborg Apartments",
+   "stars": 3,
+   "addr": "Víkurbraut 2",
+   "lat": 64.252326,
+   "lng": -15.202809
+  },
+  {
+   "id": "lpef062",
+   "name": "Hotel Smyrlabjorg",
+   "stars": 3,
+   "addr": "Highway 781, 34 km east of Jökulsárlón",
+   "lat": 64.216847,
+   "lng": -15.716535
+  },
+  {
+   "id": "lpd95d6",
+   "name": "Hvammur Apartments by the Harbour",
+   "stars": 3,
+   "addr": "Ránarslóð 2",
+   "lat": 64.250007,
+   "lng": -15.206226
+  },
+  {
+   "id": "lp18bb78",
+   "name": "Apotek Guesthouse",
+   "stars": 0,
+   "addr": "Hafnarbraut 29",
+   "lat": 64.253494,
+   "lng": -15.21146
+  },
+  {
+   "id": "lpdbfb4",
+   "name": "Skýjaborg Studios",
+   "stars": 3,
+   "addr": "Víkurbraut 2",
+   "lat": 64.252317,
+   "lng": -15.202766
+  },
+  {
+   "id": "lp655b5772",
+   "name": "Fosshotel Vatnajökull",
+   "stars": 3,
+   "addr": "Lindarbakki, Hótel Vatnajökull",
+   "lat": 64.355379,
+   "lng": -15.266265
+  },
+  {
+   "id": "lpd1d74",
+   "name": "Haukaberg House",
+   "stars": 3,
+   "addr": "Hraunhóll",
+   "lat": 64.315237,
+   "lng": -15.224843
+  },
+  {
+   "id": "lp656eb80e",
+   "name": "REY Stays - Small & Cozy Studio",
+   "stars": 0,
+   "addr": "781 Höfn í Hornafirði",
+   "lat": 64.299963,
+   "lng": -15.195793
+  },
+  {
+   "id": "lp6557a86b",
+   "name": "Guesthouse Mikael",
+   "stars": 3,
+   "addr": "8 Hafnarbraut",
+   "lat": 64.250998,
+   "lng": -15.205994
+  },
+  {
+   "id": "lp275819",
+   "name": "Guesthouse Nypugardar",
+   "stars": 0,
+   "addr": "Nýpugardar",
+   "lat": 64.262361,
+   "lng": -15.439954
+  },
+  {
+   "id": "lp1b70f4",
+   "name": "Viking Café Guesthouse",
+   "stars": 3,
+   "addr": "Horn, 781 Höfn Iceland",
+   "lat": 64.255038,
+   "lng": -14.993408
+  },
+  {
+   "id": "lpc9a66",
+   "name": "Höfn Inn Guesthouse",
+   "stars": 0,
+   "addr": "Vesturbraut 3",
+   "lat": 64.259313,
+   "lng": -15.207326
+  },
+  {
+   "id": "lp6567a430",
+   "name": "Seljavellir Guesthouse",
+   "stars": 3,
+   "addr": "Seljavellir",
+   "lat": 64.305091,
+   "lng": -15.207118
+  },
+  {
+   "id": "lp658029cc",
+   "name": "Höfn Hostel",
+   "stars": 0,
+   "addr": "Hvannabraut 3",
+   "lat": 64.262179,
+   "lng": -15.212464
+  },
+  {
+   "id": "lpffbcf",
+   "name": "Aurora Cabins",
+   "stars": 0,
+   "addr": "Hafnavegur",
+   "lat": 64.284541,
+   "lng": -15.184978
+  },
+  {
+   "id": "lp103723",
+   "name": "Brunnholl Country Guesthouse",
+   "stars": 3,
+   "addr": "Brunnhóll",
+   "lat": 64.293288,
+   "lng": -15.436885
+  },
+  {
+   "id": "lp7b675",
+   "name": "Guesthouse Dyngja",
+   "stars": 0,
+   "addr": "Hafnarbraut 1",
+   "lat": 64.250422,
+   "lng": -15.205159
+  },
+  {
+   "id": "lp657fd986",
+   "name": "Arnanes Country Hotel",
+   "stars": 0,
+   "addr": "Árnanes ferdathjónusta",
+   "lat": 64.302527,
+   "lng": -15.210748
+  },
+  {
+   "id": "lp656f8b4d",
+   "name": "REY Stays - House",
+   "stars": 3,
+   "addr": "Rey Stays ",
+   "lat": 64.300145,
+   "lng": -15.196935
+  },
+  {
+   "id": "lp1ae27b",
+   "name": "Old Airline Guesthouse",
+   "stars": 0,
+   "addr": "Hafnarbraut 24",
+   "lat": 64.251257,
+   "lng": -15.209164
+  },
+  {
+   "id": "lp65847cc6",
+   "name": "Sauðanes Guesthouse",
+   "stars": 0,
+   "addr": "Sauðanes",
+   "lat": 64.280687,
+   "lng": -15.151442
+  },
+  {
+   "id": "lp65674f1a",
+   "name": "Vikingcafe",
+   "stars": 3,
+   "addr": "Hornsvegur",
+   "lat": 64.253326,
+   "lng": -14.997665
+  },
+  {
+   "id": "lp656da13f",
+   "name": "Heppa Apartments",
+   "stars": 4,
+   "addr": "6 Heppuvegur",
+   "lat": 64.250836,
+   "lng": -15.201257
+  },
+  {
+   "id": "lp65602ed3",
+   "name": "Miðsker 1",
+   "stars": 4,
+   "addr": "Miðsker GPS N 64°19´27.3\" -V15°15´11.3\"",
+   "lat": 64.32446,
+   "lng": -15.253204
+  },
+  {
+   "id": "lp656da13b",
+   "name": "HH Gisting",
+   "stars": 3,
+   "addr": "2 Hellisholt",
+   "lat": 64.26739,
+   "lng": -15.507511
+  },
+  {
+   "id": "lp9df2c",
+   "name": "Höfn Guesthouse",
+   "stars": 0,
+   "addr": "Hafnarbraut 21, Vatnajokull",
+   "lat": 64.251658,
+   "lng": -15.21102
+  },
+  {
+   "id": "lpde56f",
+   "name": "Höfn HI Hostel",
+   "stars": 2,
+   "addr": "Hvannabraut 3-5",
+   "lat": 64.26215,
+   "lng": -15.212232
+  },
+  {
+   "id": "lp658198ff",
+   "name": "Old Cottages",
+   "stars": 0,
+   "addr": "Reynivellir II",
+   "lat": 64.13356,
+   "lng": -16.067055
+  },
+  {
+   "id": "lpcd1f0",
+   "name": "Arnanes Country Hotel",
+   "stars": 3,
+   "addr": "By Road One, 6 km West of Höfn",
+   "lat": 64.303617,
+   "lng": -15.208538
+  },
+  {
+   "id": "lpa22b5",
+   "name": "House on the hill",
+   "stars": 2,
+   "addr": "Fiskhóll 11",
+   "lat": 64.255061,
+   "lng": -15.2066
+  },
+  {
+   "id": "lp658585dd",
+   "name": "Hafnarnes",
+   "stars": 0,
+   "addr": "Hafnarnes",
+   "lat": 64.278865,
+   "lng": -15.205861
+  },
+  {
+   "id": "lpc2bcc",
+   "name": "Dilksnes Guesthouse",
+   "stars": 2,
+   "addr": "Dilksnes, 4km from Hofn, 1km from Hwy 1",
+   "lat": 64.286397,
+   "lng": -15.205702
+  },
+  {
+   "id": "lp657459d4",
+   "name": "The Greyhouse \"Big Apartment\"",
+   "stars": 3,
+   "addr": "Seljavellir",
+   "lat": 64.305067,
+   "lng": -15.207162
+  },
+  {
+   "id": "lp1e010f",
+   "name": "Guesthouse Stekkatún",
+   "stars": 2,
+   "addr": "Skálafell 2",
+   "lat": 64.247367,
+   "lng": -15.688323
+  },
+  {
+   "id": "lp1fca5b",
+   "name": "Dynjandi Farm Holidays",
+   "stars": 2,
+   "addr": "Dynjandi",
+   "lat": 64.292997,
+   "lng": -15.111297
+  },
+  {
+   "id": "lp6584183e",
+   "name": "Erobik Apartments",
+   "stars": 3,
+   "addr": "Hafnarbraut 34",
+   "lat": 64.252922,
+   "lng": -15.210654
+  },
+  {
+   "id": "lp65699fb7",
+   "name": "House with a magical garden and sunroom",
+   "stars": 0,
+   "addr": "Fagranes Gesthouse, í Hornafirði, Höfn",
+   "lat": 64.286054,
+   "lng": -15.186901
+  },
+  {
+   "id": "lp6577361c",
+   "name": "Studio apartment with great view in Höfn",
+   "stars": 0,
+   "addr": "Dalbraut 4 A 1",
+   "lat": 64.26365,
+   "lng": -15.20568
+  },
+  {
+   "id": "lp65602ed4",
+   "name": "The Blackhouse",
+   "stars": 3,
+   "addr": "Seljavellir",
+   "lat": 64.305504,
+   "lng": -15.208489
+  },
+  {
+   "id": "lp1c9d8d",
+   "name": "Hólmur Farm",
+   "stars": 2,
+   "addr": "Hólmur",
+   "lat": 64.280479,
+   "lng": -15.484458
+  },
+  {
+   "id": "lp6575a7dc",
+   "name": "The Greyhouse \"Small Apartment\"",
+   "stars": 3,
+   "addr": "Seljavellir 2",
+   "lat": 64.304992,
+   "lng": -15.206977
+  },
+  {
+   "id": "lp65741aa8",
+   "name": "Lodge Borgarbrekka in Lón South East of Iceland - Birta Rentals",
+   "stars": 4,
+   "addr": "Borgarbrekka",
+   "lat": 64.42669,
+   "lng": -14.799621
+  },
+  {
+   "id": "lp12b9f7",
+   "name": "Ártún Apartment - In Hofn",
+   "stars": 3,
+   "addr": "Unnamed Rd",
+   "lat": 64.302964,
+   "lng": -15.182712
+  },
+  {
+   "id": "lp1f03f1",
+   "name": "Guesthouse Hafnarnes",
+   "stars": 2,
+   "addr": "Hafnarnes",
+   "lat": 64.278821,
+   "lng": -15.205771
+  },
+  {
+   "id": "lpbdf1b",
+   "name": "Glacier Inn",
+   "stars": 2,
+   "addr": "Silfurbraut 40",
+   "lat": 64.262835,
+   "lng": -15.212863
+  },
+  {
+   "id": "lpbf6f9",
+   "name": "Guesthouse Marina Travel",
+   "stars": 2,
+   "addr": "Sunnubraut 4b",
+   "lat": 64.263192,
+   "lng": -15.207155
+  }
+ ],
+ "Reykjavik": [
+  {
+   "id": "lp655470bd",
+   "name": "Grandi by Center Hotels",
+   "stars": 4,
+   "addr": "Seljavegur 2",
+   "lat": 64.151852,
+   "lng": -21.951896
+  },
+  {
+   "id": "lpc73fd",
+   "name": "Exeter Hotel",
+   "stars": 4,
+   "addr": "Tryggvagata 12",
+   "lat": 64.15016,
+   "lng": -21.943477
+  },
+  {
+   "id": "lp77dde",
+   "name": "Midgardur by Center Hotels",
+   "stars": 4,
+   "addr": "Laugavegur 120",
+   "lat": 64.143,
+   "lng": -21.913144
+  },
+  {
+   "id": "lp1c0da3",
+   "name": "ODDSSON Midtown Hotel",
+   "stars": 3,
+   "addr": "Grensásvegur 16a",
+   "lat": 64.131341,
+   "lng": -21.874743
+  },
+  {
+   "id": "lp3cbe9",
+   "name": "Center Hotels Plaza",
+   "stars": 4,
+   "addr": "Adalstraeti 4",
+   "lat": 64.148103,
+   "lng": -21.941838
+  },
+  {
+   "id": "lp6f9b1",
+   "name": "Alda Hotel Reykjavík",
+   "stars": 4,
+   "addr": "Laugavegur 66-68",
+   "lat": 64.144044,
+   "lng": -21.921354
+  },
+  {
+   "id": "lp1e82d1",
+   "name": "Center Hotels Laugavegur",
+   "stars": 4,
+   "addr": "95-99 Laugavegur",
+   "lat": 64.143441,
+   "lng": -21.91733
+  },
+  {
+   "id": "lp618b7",
+   "name": "Reykjavik Marina - Berjaya Iceland Hotels",
+   "stars": 4,
+   "addr": "Mýrargata 2",
+   "lat": 64.150889,
+   "lng": -21.945705
+  },
+  {
+   "id": "lp38cf2",
+   "name": "Hotel Holt - The Art Hotel",
+   "stars": 4,
+   "addr": "Bergstadastraeti 37",
+   "lat": 64.142771,
+   "lng": -21.935293
+  },
+  {
+   "id": "lp1e2a0f",
+   "name": "Hotel Eyja",
+   "stars": 4,
+   "addr": "Brautarholt 10-14",
+   "lat": 64.141898,
+   "lng": -21.907436
+  },
+  {
+   "id": "lp8b4c1",
+   "name": "Canopy by Hilton Reykjavik City Centre",
+   "stars": 4,
+   "addr": "Smidjustigur 4",
+   "lat": 64.1464789717,
+   "lng": -21.929929771
+  },
+  {
+   "id": "lp3f501",
+   "name": "Center Hotels Arnarhvoll",
+   "stars": 4,
+   "addr": "Ingólfsstræti 1",
+   "lat": 64.149247,
+   "lng": -21.93082
+  },
+  {
+   "id": "lp65576c1e",
+   "name": "The Reykjavik EDITION",
+   "stars": 5,
+   "addr": "AUSTURBAKKI 2",
+   "lat": 64.15014,
+   "lng": -21.93535
+  },
+  {
+   "id": "lp209f8",
+   "name": "Hotel Reykjavík Grand",
+   "stars": 4,
+   "addr": "Sigtun 28",
+   "lat": 64.142296,
+   "lng": -21.891586
+  },
+  {
+   "id": "lp6557a7a5",
+   "name": "Iceland Parliament Hotel, Curio Collection By Hilton",
+   "stars": 4,
+   "addr": "Thorvaldsenstraeti 2-6",
+   "lat": 64.147293,
+   "lng": -21.941059
+  },
+  {
+   "id": "lp69c3a",
+   "name": "Reykjavik Lights Hotel by Keahotels",
+   "stars": 3,
+   "addr": "Sudurlandsbraut 12",
+   "lat": 64.139341,
+   "lng": -21.881697
+  },
+  {
+   "id": "lp1e7ea",
+   "name": "Hotel Borg by Keahotels",
+   "stars": 4,
+   "addr": "Posthusstraeti 11",
+   "lat": 64.147001,
+   "lng": -21.938952
+  },
+  {
+   "id": "lp36b2b",
+   "name": "Reykjavik Natura - Berjaya Iceland Hotels",
+   "stars": 4,
+   "addr": "Nautholsvegur 52",
+   "lat": 64.130673,
+   "lng": -21.932616
+  },
+  {
+   "id": "lp73bcb",
+   "name": "Fosshotel Reykjavík",
+   "stars": 4,
+   "addr": "Þórunnartún 1 - Höfðatorg",
+   "lat": 64.144541,
+   "lng": -21.909909
+  },
+  {
+   "id": "lp37a8d",
+   "name": "Hilton Reykjavik Nordica",
+   "stars": 4,
+   "addr": "Sudurlandsbraut 2",
+   "lat": 64.1396,
+   "lng": -21.8859
+  },
+  {
+   "id": "lp6bb5e",
+   "name": "Kvosin Downtown Hotel",
+   "stars": 4,
+   "addr": "Kirkjutorg 4",
+   "lat": 64.146381,
+   "lng": -21.939456
+  },
+  {
+   "id": "lp7d6ff",
+   "name": "Skuggi Hotel by Keahotels",
+   "stars": 3,
+   "addr": "Hverfisgata 103",
+   "lat": 64.144178,
+   "lng": -21.917001
+  },
+  {
+   "id": "lpb4bb9",
+   "name": "Reykjavik Konsulat Hotel, Curio Collection By Hilton",
+   "stars": 5,
+   "addr": "Hafnarstrti 17  19",
+   "lat": 64.1480187819,
+   "lng": -21.9373628111
+  },
+  {
+   "id": "lp37ed3",
+   "name": "Radisson Blu 1919 Hotel, Reykjavík",
+   "stars": 4,
+   "addr": "Posthusstraeti 2",
+   "lat": 64.148203,
+   "lng": -21.938335
+  },
+  {
+   "id": "lp79caa",
+   "name": "Storm Hotel by Keahotels",
+   "stars": 3,
+   "addr": "Thorunnartun 4",
+   "lat": 64.144648,
+   "lng": -21.910607
+  },
+  {
+   "id": "lp6557853a",
+   "name": "Hotel Reykjavík Saga",
+   "stars": 4,
+   "addr": "12 Lækjargata",
+   "lat": 64.146126,
+   "lng": -21.937976
+  },
+  {
+   "id": "lp325b4",
+   "name": "Center Hotels Klopp",
+   "stars": 3,
+   "addr": "Klapparstig 26",
+   "lat": 64.146271,
+   "lng": -21.928985
+  },
+  {
+   "id": "lp41e54",
+   "name": "Hotel Frón",
+   "stars": 3,
+   "addr": "Laugavegur 22A",
+   "lat": 64.14549,
+   "lng": -21.928711
+  },
+  {
+   "id": "lp655d9",
+   "name": "Reykjavik Residence Hotel",
+   "stars": 4,
+   "addr": "Hverfisgata 60",
+   "lat": 64.145447,
+   "lng": -21.926815
+  },
+  {
+   "id": "lp3d614",
+   "name": "Thingholt by Center Hotels",
+   "stars": 4,
+   "addr": "Thingholtsstraeti 3-5",
+   "lat": 64.146503,
+   "lng": -21.934521
+  },
+  {
+   "id": "lpbc83b",
+   "name": "201 Hotel",
+   "stars": 3,
+   "addr": "Hlidasmari 5",
+   "lat": 64.097166,
+   "lng": -21.890981
+  },
+  {
+   "id": "lp20ebd2",
+   "name": "Hotel Von",
+   "stars": 4,
+   "addr": "Laugavegur 55",
+   "lat": 64.144599,
+   "lng": -21.92318
+  },
+  {
+   "id": "lp72492",
+   "name": "Apótek Hotel Reykjavík by Keahotels",
+   "stars": 4,
+   "addr": "Austurstraeti 16",
+   "lat": 64.147339,
+   "lng": -21.938297
+  },
+  {
+   "id": "lp5c924",
+   "name": "City Center Hotel",
+   "stars": 3,
+   "addr": "Austurstraeti 6",
+   "lat": 64.147783,
+   "lng": -21.940503
+  },
+  {
+   "id": "lp36418",
+   "name": "Hotel Ísland – Spa & Wellness Hotel",
+   "stars": 4,
+   "addr": "Armuli 9",
+   "lat": 64.138705,
+   "lng": -21.883661
+  },
+  {
+   "id": "lp3cd70",
+   "name": "Hotel Leifur Eiriksson",
+   "stars": 3,
+   "addr": "Skolavordustigur 45",
+   "lat": 64.142795,
+   "lng": -21.927971
+  },
+  {
+   "id": "lp3c242",
+   "name": "Hotel Cabin",
+   "stars": 0,
+   "addr": "Borgartuni 32",
+   "lat": 64.146123,
+   "lng": -21.893971
+  },
+  {
+   "id": "lp8e501",
+   "name": "Hotel Muli",
+   "stars": 3,
+   "addr": "Hallarmúli 1",
+   "lat": 64.138999,
+   "lng": -21.885995
+  },
+  {
+   "id": "lp379d8",
+   "name": "Hotel Reykjavik Centrum",
+   "stars": 4,
+   "addr": "Adalstraeti 16",
+   "lat": 64.14753,
+   "lng": -21.94222
+  },
+  {
+   "id": "lpa406b",
+   "name": "Sand Hotel by Keahotels",
+   "stars": 4,
+   "addr": "Laugavegur 36",
+   "lat": 64.145031,
+   "lng": -21.926446
+  },
+  {
+   "id": "lp5d11a",
+   "name": "Hotel Klettur",
+   "stars": 3,
+   "addr": "Mjölnisholti 12-14",
+   "lat": 64.141936,
+   "lng": -21.910542
+  },
+  {
+   "id": "lp350d2",
+   "name": "Fosshotel Barón",
+   "stars": 3,
+   "addr": "Barónsstígur 2-4",
+   "lat": 64.144989,
+   "lng": -21.918169
+  },
+  {
+   "id": "lpa241a",
+   "name": "Icelandic Apartments by Heimaleiga",
+   "stars": 3,
+   "addr": "Urdarhvarf 4",
+   "lat": 64.09592,
+   "lng": -21.806282
+  },
+  {
+   "id": "lp39fbb",
+   "name": "Center Hotels Skjaldbreid",
+   "stars": 3,
+   "addr": "Laugavegi 16",
+   "lat": 64.145939,
+   "lng": -21.930717
+  },
+  {
+   "id": "lp2a7c9",
+   "name": "Fosshotel Rauðará",
+   "stars": 3,
+   "addr": "Raudararstigur 37",
+   "lat": 64.140347,
+   "lng": -21.915042
+  },
+  {
+   "id": "lp31155",
+   "name": "Fosshotel Lind",
+   "stars": 3,
+   "addr": "Raudarastigur 18",
+   "lat": 64.141879,
+   "lng": -21.914703
+  },
+  {
+   "id": "lpab5f7",
+   "name": "ION City Hotel, Reykjavik, a Member of Design Hotels",
+   "stars": 4,
+   "addr": "Laugarvegur 28",
+   "lat": 64.145288,
+   "lng": -21.927963
+  },
+  {
+   "id": "lp41597",
+   "name": "Stay Apartments Bolholt",
+   "stars": 4,
+   "addr": "Bolholt 6",
+   "lat": 64.139979,
+   "lng": -21.896323
+  },
+  {
+   "id": "lp39e9b",
+   "name": "Hotel Odinsve",
+   "stars": 4,
+   "addr": "Odinstorg Thorsgata 1",
+   "lat": 64.144072,
+   "lng": -21.931499
+  },
+  {
+   "id": "lp92eaa",
+   "name": "Tower Suites Reykjavík",
+   "stars": 4,
+   "addr": "Katrínartún 2",
+   "lat": 64.145049,
+   "lng": -21.907303
+  },
+  {
+   "id": "lp7564d",
+   "name": "Alva Hotel Brautarholt",
+   "stars": 3,
+   "addr": "Brautarholt 22-24",
+   "lat": 64.141377,
+   "lng": -21.903616
+  },
+  {
+   "id": "lp36cb5",
+   "name": "Hotel Local 101",
+   "stars": 3,
+   "addr": "Ranargata 4a",
+   "lat": 64.149383,
+   "lng": -21.944611
+  },
+  {
+   "id": "lp42f06",
+   "name": "Hotel Ísland - Comfort",
+   "stars": 3,
+   "addr": "Hlíðasmári 13",
+   "lat": 64.098403,
+   "lng": -21.885602
+  },
+  {
+   "id": "lp8ad38",
+   "name": "Ice Apartments by Heimaleiga",
+   "stars": 4,
+   "addr": "Laugarvegur 1b",
+   "lat": 64.146755,
+   "lng": -21.93277
+  },
+  {
+   "id": "lp656d9eca",
+   "name": "ASKA Holt",
+   "stars": 3,
+   "addr": "Skipholt 29a",
+   "lat": 64.140646,
+   "lng": -21.90269
+  },
+  {
+   "id": "lp75a67",
+   "name": "Black Pearl Luxury Apartments",
+   "stars": 4,
+   "addr": "Tryggvagata 18A, 102",
+   "lat": 64.14968,
+   "lng": -21.94243
+  },
+  {
+   "id": "lp6c31f",
+   "name": "Hotel Kriunes",
+   "stars": 4,
+   "addr": "203 Kópavogi",
+   "lat": 64.088602,
+   "lng": -21.793839
+  },
+  {
+   "id": "lpd3a01",
+   "name": "Odinsve Hotel Apartments",
+   "stars": 3,
+   "addr": "Skolavordustigur 7 and Tysgata 8",
+   "lat": 64.1443,
+   "lng": -21.93093
+  },
+  {
+   "id": "lp98867",
+   "name": "Nordurey Hotel City Garden",
+   "stars": 3,
+   "addr": "Hrísateigur 14",
+   "lat": 64.146468,
+   "lng": -21.887471
+  },
+  {
+   "id": "lpd6a59",
+   "name": "Old Charm Reykjavik Apartments",
+   "stars": 4,
+   "addr": "Vatnsstígur 10b",
+   "lat": 64.146039,
+   "lng": -21.926127
+  }
+ ]
+}

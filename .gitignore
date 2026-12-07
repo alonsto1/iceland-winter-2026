@@ -7,3 +7,7 @@ tools/dom.html
 tools/img_dl.log
 *.log
 .DS_Store
+
+.env.local
+.env
+tools/price_cache.json

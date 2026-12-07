@@ -581,7 +581,62 @@
   }
 
   /* ---------------- stays ---------------- */
+  function livePrice(stayId, cin, cout) {
+    if (!window.PRICES || !PRICES.hotels) return null;
+    const h = PRICES.hotels[stayId];
+    if (!h || !h.rates) return null;
+    const r = h.rates[cin + "|" + cout];
+    return r && !r.error ? r : null;
+  }
+
+  function liveBadge(stay, cin, cout) {
+    const p = livePrice(stay.id, cin, cout);
+    if (!p) return '<span class="live-na">no live rate</span>';
+    return (
+      '<span class="live-price" title="' + esc(p.room + " · " + p.board) + '">€' + p.amount.toFixed(0) +
+      ' <i>€' + p.perNight.toFixed(0) + "/night</i></span>"
+    );
+  }
+
+  function renderLiveSummary() {
+    const box = $("#liveBox");
+    if (!box) return;
+    if (!window.PRICES) { box.innerHTML = ""; return; }
+
+    // For every night the route actually sleeps somewhere, find the cheapest
+    // room in that town that covers that exact night — including properties
+    // booked as a multi-night run.
+    const nights = daysFor(state.route).filter((d) => d.base && d.base !== "—" && d.date !== "2027-01-01");
+    let covered = 0;
+    let total = 0;
+    nights.forEach((d) => {
+      const town = d.base.split(" ")[0].toLowerCase();
+      let best = null;
+      STAYS.filter((s) => s.town.toLowerCase().includes(town) && s.nights.includes(d.date)).forEach((s) => {
+        const h = window.PRICES.hotels[s.id];
+        if (!h || !h.rates) return;
+        Object.keys(h.rates).forEach((k) => {
+          const v = h.rates[k];
+          if (!v || v.error || !v.perNight) return;
+          const [cin, cout] = k.split("|");
+          if (d.date >= cin && d.date < cout && (best === null || v.perNight < best)) best = v.perNight;
+        });
+      });
+      if (best !== null) { covered += 1; total += best; }
+    });
+
+    box.innerHTML =
+      '<div class="live-inner"><div class="live-badge">LIVE</div><div class="live-text">' +
+      "<b>" + covered + " of " + nights.length + " nights priced right now</b>" +
+      "<span>Cheapest double room found: <b>€" + Math.round(total).toLocaleString("en-US") +
+      "</b> for those " + covered + " night(s), " + esc(PRICES.occupancy) + ". Checked " + esc(PRICES.checkedAt) + ".</span>" +
+      '<span class="live-warn">Sandbox inventory via ' + esc(PRICES.source) +
+      ". Indicative only — confirm before booking. Vík rates look roughly double typical winter pricing, and Hali Country Hotel is not in the inventory (Höfn shown instead).</span>" +
+      "</div></div>";
+  }
+
   function renderStays() {
+    renderLiveSummary();
     const dates = new Set(daysFor(state.route).map((d) => d.date));
     const list = STAYS.filter((s) => s.nights.some((n) => dates.has(n)));
     const towns = [];
@@ -615,6 +670,7 @@
                 return (
                   '<div class="run"><span class="run-dates">' + esc(isoDM(r.in)) + " → " + esc(isoDM(cout)) +
                   ' <i>' + r.n + "n</i></span>" +
+                  liveBadge(s, r.in, cout) +
                   '<span class="run-links">' +
                   '<a class="btn tiny ghost" href="' + bookingUrl(s, r.in, cout) + '" target="_blank" rel="noopener">Booking ↗</a>' +
                   '<a class="btn tiny ghost" href="' + airbnbUrl(s.town, r.in, cout) + '" target="_blank" rel="noopener">Airbnb ↗</a>' +

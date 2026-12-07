@@ -625,3 +625,20 @@ ul.model li{padding-left:0}
 .run-dates i{font-style:normal;color:var(--teal)}
 .run-links{display:flex;gap:6px}
 .stay-actions{margin-top:2px}
+
+/* ---------- live availability (Nuitee LiteAPI snapshot) ---------- */
+.live-box{display:none;margin:0 0 18px}
+.live-box:has(.live-inner){display:block}
+.live-inner{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:13px;
+  border:1px solid rgba(55,224,193,.35);background:linear-gradient(120deg,rgba(55,224,193,.10),rgba(139,123,255,.06))}
+.live-badge{font-size:.6rem;letter-spacing:.14em;font-weight:800;padding:4px 9px;border-radius:6px;
+  background:var(--teal);color:#04120f;flex:0 0 auto;margin-top:2px}
+.live-text{display:flex;flex-direction:column;gap:4px;font-size:.83rem;color:var(--dim)}
+.live-text b{color:var(--txt)}
+.live-warn{font-size:.74rem;color:var(--amber);opacity:.9}
+.live-price{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--teal);
+  background:rgba(55,224,193,.10);border:1px solid rgba(55,224,193,.3);padding:3px 7px;border-radius:6px;white-space:nowrap}
+.live-price i{font-style:normal;color:var(--dim-2);font-size:.66rem}
+.live-na{font-size:.66rem;color:var(--dim-2);font-family:"JetBrains Mono",monospace}
+.run{flex-wrap:wrap}
+@media(max-width:720px){.live-inner{flex-direction:column;gap:8px}}
