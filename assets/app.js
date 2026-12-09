@@ -12,7 +12,7 @@
   const state = {
     route: "balanced",
     base: "dark",
-    layers: { days: true, stops: true, stays: true, springs: true, alt: false },
+    layers: { days: true, stops: true, stays: true, springs: true, gems: true, alt: false },
     hiddenDays: new Set(),
     filters: { q: "", type: "", day: "", route: "", weather: "" },
     stayTier: "all",
@@ -543,6 +543,27 @@
       });
     }
 
+    if (state.layers.gems && window.GEMS) {
+      GEMS.filter((g) => g.routes.includes(state.route) && g.days.some((dt) => dates.has(dt))).forEach((g) => {
+        L.marker([g.lat, g.lng], {
+          icon: L.divIcon({
+            className: "",
+            html: '<div class="pin gem-pin">◆</div>',
+            iconSize: [30, 30],
+            iconAnchor: [15, 15],
+          }),
+        })
+          .addTo(state.layerGroup)
+          .bindPopup(
+            "<h4>◆ " + esc(g.name) + "</h4>" +
+            '<p class="he" dir="rtl">' + esc(g.desc_he) + "</p>" +
+            '<div class="pop-meta">' + esc(g.drive) + " · " + esc(g.hikeKm + " km walk") + " · " + esc(g.difficulty) + "</div>" +
+            '<div class="pop-meta" style="margin-top:4px">' + (g.winter === "good" ? "all-weather stop" : "ice / wind — read the tip") + " · " + g.mins + " min</div>" +
+            '<div style="margin-top:8px"><a href="' + navLink(g.lat, g.lng) + '" target="_blank" rel="noopener">Open in Maps →</a></div>'
+          );
+      });
+    }
+
     if (state.layers.stays) {
       STAYS.filter((s) => !isBookedStay(s) && s.nights.some((n) => dates.has(n))).forEach((s) => {
         L.marker([s.lat, s.lng], { icon: pinIcon("#f2d16b", "🛏") })
@@ -556,6 +577,7 @@
       });
     }
 
+    if (state.layers.gems && window.GEMS) legend.push({ color: "#ff7a59", label: "Wild gem" });
     $("#mapLegend").innerHTML = legend.map((l) => '<div><i style="background:' + l.color + '"></i>' + esc(l.label) + "</div>").join("");
     $("#mapDayToggles").innerHTML =
       '<span class="map-label">Days</span>' +
@@ -817,6 +839,34 @@
     $("#nyeBookList").innerHTML = NYE.booking.map((b) => "<li><b>" + esc(b.name) + "</b> — " + esc(b.note) + "</li>").join("");
   }
 
+  /* ---------------- wild gems ---------------- */
+  function renderGems() {
+    if (!$("#gemsGrid") || !window.GEMS) return;
+    const days = daysFor(state.route);
+    $("#gemsGrid").innerHTML = GEMS.slice().sort((a, b) => a.days[0].localeCompare(b.days[0])).map((g) => {
+      const d = days.find((x) => x.date === g.days[0]);
+      const dayLabel = d ? (d.no > 0 ? "D" + d.no + " · " + isoDM(d.date) : "Arrival · " + isoDM(d.date)) : "optional";
+      const wl = g.winter === "good" ? "all weather" : "ice / wind";
+      return (
+        '<article class="gem-card">' +
+        '<div class="gem-top"><div><h3>' + esc(g.name) + '</h3>' +
+        '<p class="gem-sub">' + esc(g.sub) + '</p></div>' +
+        '<span class="gem-badge">◆ wild</span></div>' +
+        '<p class="gem-day">' + esc(dayLabel) + " · " + esc(g.drive) + " · " + esc(g.price) + '</p>' +
+        '<p class="gem-desc he" dir="rtl">' + esc(g.desc_he) + '</p>' +
+        '<dl class="gem-facts">' +
+        '<div><dt>walk</dt><dd>' + g.hikeKm + " km · " + g.hikeMin + ' min</dd></div>' +
+        '<div><dt>visit</dt><dd>' + g.mins + ' min</dd></div>' +
+        '<div><dt>effort</dt><dd>' + esc(g.difficulty) + '</dd></div>' +
+        '<div><dt>winter</dt><dd>' + esc(wl) + '</dd></div>' +
+        '</dl>' +
+        '<p class="gem-tip he" dir="rtl"><b>בשטח:</b> ' + esc(g.tips_he) + '</p>' +
+        '<div class="gem-actions"><a class="btn tiny ghost" href="' + navLink(g.lat, g.lng) + '" target="_blank" rel="noopener">Navigate</a></div>' +
+        "</article>"
+      );
+    }).join("");
+  }
+
   /* ---------------- hot springs ---------------- */
   function renderSprings() {
     if (!$("#springsGrid")) return;
@@ -996,7 +1046,7 @@
       });
     }
 
-    [["lyrDays", "days"], ["lyrStops", "stops"], ["lyrStays", "stays"], ["lyrSprings", "springs"], ["lyrAlt", "alt"]]
+    [["lyrDays", "days"], ["lyrStops", "stops"], ["lyrStays", "stays"], ["lyrSprings", "springs"], ["lyrGems", "gems"], ["lyrAlt", "alt"]]
       .forEach((pair) => {
         const el = $("#" + pair[0]);
         if (!el) return;
@@ -1061,6 +1111,7 @@
     initFilters();
     renderCards();
     renderStays();
+    renderGems();
     renderSprings();
     renderNYE();
     renderEssentials();

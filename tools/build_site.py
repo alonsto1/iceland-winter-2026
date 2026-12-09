@@ -50,7 +50,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Heebo:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-<link rel="stylesheet" href="assets/styles.css?v=20261207c" />
+<link rel="stylesheet" href="assets/styles.css?v=20261209a" />
 </head>
 <body data-page="{page}">
 
@@ -97,16 +97,17 @@ FOOT = """
 <div class="toast" id="toast" hidden></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="assets/images.js?v=20261207c"></script>
-<script src="assets/data.js?v=20261207c"></script>
-<script src="assets/site-config.js?v=20261207c"></script>
-<script src="assets/data-extra.js?v=20261207c"></script>
-<script src="assets/data-places-extra.js?v=20261207c"></script>
-<script src="assets/data-route-a.js?v=20261207c"></script>
-<script src="assets/prices.js?v=20261207c"></script>
-<script src="assets/geo.js?v=20261207c"></script>
-<script src="assets/sun.js?v=20261207c"></script>
-<script src="assets/app.js?v=20261207c"></script>
+<script src="assets/images.js?v=20261209a"></script>
+<script src="assets/data.js?v=20261209a"></script>
+<script src="assets/site-config.js?v=20261209a"></script>
+<script src="assets/data-extra.js?v=20261209a"></script>
+<script src="assets/data-places-extra.js?v=20261209a"></script>
+<script src="assets/data-route-a.js?v=20261209a"></script>
+<script src="assets/data-gems.js?v=20261209a"></script>
+<script src="assets/prices.js?v=20261209a"></script>
+<script src="assets/geo.js?v=20261209a"></script>
+<script src="assets/sun.js?v=20261209a"></script>
+<script src="assets/app.js?v=20261209a"></script>
 </body>
 </html>
 """
@@ -132,7 +133,7 @@ EXPLORE = """
       </a>
       <a class="explore-card" href="attractions.html">
         <span class="ex-num">03</span><h3>Attractions</h3>
-        <p>53 מקומות עם זמן ביקור, מחיר, ומצב חורף — כולל סינון.</p>
+        <p>53 מקומות ועוד 10 פינות פראיות — עם זמן ביקור, מחיר ומצב חורף.</p>
         <span class="ex-meta">full catalogue →</span>
       </a>
       <a class="explore-card" href="springs.html">
@@ -166,8 +167,8 @@ PAGES = [
      "Four booking blocks, live availability and dated Booking/Airbnb links.",
      '<main class="subpage">\n' + sections["stays"] + "\n</main>"),
     ("attractions.html", "attractions", "Attractions · Iceland Winter Road Trip",
-     "53 winter attractions with visit time, price and access conditions.",
-     '<main class="subpage">\n' + sections["attractions"] + "\n</main>"),
+     "53 winter attractions plus 10 wild, quiet stops with visit time, price and access conditions.",
+     '<main class="subpage">\n' + sections["gems"] + "\n" + sections["attractions"] + "\n</main>"),
     ("springs.html", "springs", "Hot springs · Iceland Winter Road Trip",
      "Nine geothermal pools on the route, including remote ones that work after dark.",
      '<main class="subpage">\n' + sections["springs"] + "\n</main>"),

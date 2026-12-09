@@ -25,7 +25,7 @@ const w = dom.window;
 w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
 w.requestAnimationFrame = (cb) => setTimeout(cb, 0);
 
-const files = ["assets/images.js", "assets/data.js", "assets/data-extra.js", "assets/data-places-extra.js", "assets/data-route-a.js", "assets/sun.js", "assets/geo.js", "assets/app.js"];
+const files = ["assets/images.js", "assets/data.js", "assets/data-extra.js", "assets/data-places-extra.js", "assets/data-route-a.js", "assets/data-gems.js", "assets/sun.js", "assets/geo.js", "assets/app.js"];
 for (const f of files) {
   const code = fs.readFileSync(path.join(root, f), "utf8");
   try {
