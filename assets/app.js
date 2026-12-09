@@ -532,15 +532,21 @@
 
     if (state.layers.springs && window.HOT_SPRINGS) {
       HOT_SPRINGS.forEach((sp) => {
-        L.marker([sp.lat, sp.lng], { icon: pinIcon("#8b7bff", "♨") })
+        const far = !!sp.detour;
+        const icon = far
+          ? L.divIcon({ className: "", html: '<div class="pin pin-detour">♨</div>', iconSize: [26, 26], iconAnchor: [13, 13] })
+          : pinIcon("#8b7bff", "♨");
+        L.marker([sp.lat, sp.lng], { icon })
           .addTo(state.layerGroup)
           .bindPopup(
-            "<h4>♨ " + esc(sp.name) + "</h4><p>" + esc(sp.town) + "</p>" +
+            "<h4>♨ " + esc(sp.name) + (far ? ' <span class="pop-far">long detour</span>' : "") + "</h4><p>" + esc(sp.town) + "</p>" +
             '<div class="pop-meta">' + esc(sp.temp) + " · " + esc(sp.price) + "</div>" +
             '<div class="pop-meta" style="margin-top:4px">' + esc(sp.hours) + "</div>" +
+            (far ? '<div class="pop-meta pop-warn" style="margin-top:4px">↗ ' + esc(sp.detour) + "</div>" : "") +
             '<div style="margin-top:8px"><a href="' + navLink(sp.lat, sp.lng) + '" target="_blank" rel="noopener">Open in Maps →</a></div>'
           );
       });
+      if (HOT_SPRINGS.some((sp) => sp.detour)) legend.push({ color: "#ffb45c", label: "Wild spring — long detour" });
     }
 
     if (state.layers.gems && window.GEMS) {
@@ -873,8 +879,10 @@
     if (!window.HOT_SPRINGS) return;
     const filters = [
       { id: "all", label: "All" },
+      { id: "route", label: "On this route" },
       { id: "wild", label: "Wild & dark (no lights)" },
       { id: "easy", label: "Towns & spas" },
+      { id: "detour", label: "Long detours" },
       { id: "vik", label: "Near Vík" },
     ];
     if (!state.springFilter) state.springFilter = "all";
@@ -884,6 +892,8 @@
       .join("");
 
     const list = HOT_SPRINGS.filter((s) => {
+      if (state.springFilter === "route") return !s.detour;
+      if (state.springFilter === "detour") return !!s.detour;
       if (state.springFilter === "wild") return s.dark >= 4;
       if (state.springFilter === "easy") return s.tone === "easy";
       if (state.springFilter === "vik") return /Vík|Eyjafjallajökull|Skógar/i.test(s.town);
@@ -902,6 +912,7 @@
           '<div class="spring-body">' +
           '<div class="spring-top"><h3>' + esc(s.name) + '</h3><span class="spring-temp">' + esc(s.temp) + "</span></div>" +
           '<p class="spring-town">' + esc(s.town) + " · " + esc(s.day) + "</p>" +
+          (s.detour ? '<p class="spring-detour he" dir="rtl">↗ ' + esc(s.detour) + "</p>" : "") +
           '<div class="spring-dark"><span>darkness</span><span class="dots">' + dots + "</span></div>" +
           '<p class="spring-desc he" dir="rtl">' + esc(s.desc_he) + "</p>" +
           '<dl class="spring-facts"><div><dt>walk</dt><dd>' + esc(s.walk) + "</dd></div>" +

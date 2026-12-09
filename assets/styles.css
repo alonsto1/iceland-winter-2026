@@ -678,6 +678,12 @@ main.subpage{padding-top:96px}
 .gem-actions{display:flex;gap:8px}
 @media(max-width:900px){.gem-grid{grid-template-columns:1fr}}
 .pin.gem-pin{background:#ff7a59;border:2px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 16px rgba(255,122,89,.75);font-size:13px;display:grid;place-items:center}
+.pin.pin-detour{background:transparent;border:2px dashed #ffb45c;color:#ffb45c;box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 14px rgba(255,180,92,.35)}
+.pop-far{display:inline-block;margin-inline-start:6px;padding:1px 6px;border:1px dashed #ffb45c;border-radius:999px;color:#ffb45c;font-size:.62rem;font-weight:600;letter-spacing:.04em;vertical-align:middle}
+.pop-warn{color:#ffb45c}
+.spring-detour{margin:0 0 .55rem;padding:.4rem .6rem;border-inline-start:2px dashed #ffb45c;color:#ffcd8a;background:rgba(255,180,92,.06);border-radius:6px;font-size:.78rem;line-height:1.55}
+
+/* ---------- mobile ---------- */
 /* keep the legend on the map, not over the 250px controls column */
 .map-legend{inset-inline-start:266px}
 @media(max-width:1080px){.map-legend{inset-inline-start:16px}}
