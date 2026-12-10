@@ -487,6 +487,39 @@ window.STAYS = [
 ];
 
 /* ------------------------------------------------------------
+   BOOKINGS — what is actually closed, night by night
+   (final availability-driven picks, 10 Dec 2026)
+   ------------------------------------------------------------ */
+window.BOOKINGS = [
+  { date: "2026-12-25", night: 1, hotel: "Keflavík — your booking", area: "Keflavík, 5 min from KEF", lat: 63.9989, lng: -22.5590,
+    note_he: "ליל נחיתה. לא אוספים רכב הלילה — שuttle מהמלון בבוקר." },
+  { date: "2026-12-26", night: 2, hotel: "The Hill Hotel at Flúðir", area: "Flúðir · Golden Circle", lat: 64.1311, lng: -20.3237,
+    note_he: "שלוש־עשרה דקות מהמפלים של מעגל הזהב, חמש דקות הליכה ל־Secret Lagoon. מסעדה במקום — ב־26.12 אין שום דבר אחר פתוח." },
+  { date: "2026-12-27", night: 3, hotel: "Hotel · 15 min west of Vík", area: "Route 1, west of Vík · Dyrhólaey area", lat: 63.4483, lng: -19.1426, tbc: true,
+    note_he: "לילה אחד, 13 ק״מ מערבה מ־Vík על כביש 1. רבע שעה מהחוף השחור — ובכיוון הנכון: בבוקר יוצאים מזרחה, לא חוזרים." },
+  { date: "2026-12-28", night: 4, hotel: "Fosshotel Glacier Lagoon", area: "Hnappavellir · 30 km west of Jökulsárlón", lat: 63.9001, lng: -16.6081,
+    note_he: "המלון היחיד באזור הזה עם מסעדה משל עצמו. 30 ק״מ מהלגונה — מחר נוסעים לשם וחוזרים." },
+  { date: "2026-12-29", night: 5, hotel: "Fosshotel Glacier Lagoon", area: "Hnappavellir · second night", lat: 63.9001, lng: -16.6081, repeat: true,
+    note_he: "לילה שני באותו חדר — לא אורזים. זה היום האיטי: סקאפטאפל ולגונה, בלי מעבר." },
+  { date: "2026-12-30", night: 6, hotel: "Hotel Katla by Keahotels", area: "Höfðabrekka · 5 km east of Vík", lat: 63.4267, lng: -18.9054,
+    note_he: "חמישה ק״מ מזרחה מ־Vík, על הגבעה מתחת להר. ג'קוזי גיאותרמי בחוץ. מחר יוצאים מכאן ב־07:45 לרייקיאוויק." },
+  { date: "2026-12-31", night: 7, hotel: "Reykjavík — your booking", area: "Reykjavík city centre", lat: 64.1466, lng: -21.9123,
+    note_he: "סילבסטר. הרכב נשאר בחניון — כל הערב ברגל." },
+];
+
+/* One backup per night, for the case where weather forces a move. */
+window.BACKUPS = [
+  { night: "2026-12-26", name: "Hotel Selfoss", town: "Selfoss", booking: "Hotel Selfoss",
+    why_he: "אם השלג סוגר את כביש 35 בחזרה מפלוּדיר — 20 דקות דרומה, מסעדה פתוחה וסופרמרקט." },
+  { night: "2026-12-27", name: "Hótel Kría", town: "Vík", booking: "Hotel Kria Vik",
+    why_he: "אם הרוח סוגרת את החוף או מגיעים מאוחר — לישון ב־Vík עצמה חוסך רבע שעה בבוקר." },
+  { night: "2026-12-28", name: "Hali Country Hotel", town: "Hali", booking: "Hali Country Hotel",
+    why_he: "אם כביש 1 נסגר או הטיול מתבטל — 12 ק״מ מהלגונה, מסעדה, ושמיים חשוכים לגמרי." },
+  { night: "2026-12-30", name: "Hotel Vík í Mýrdal", town: "Vík", booking: "Hotel Vik i Myrdal",
+    why_he: "אם יורד שלג כבד על Höfðabrekka — במרכז Vík, חמש דקות מכביש 1, בלי עלייה." },
+];
+
+/* ------------------------------------------------------------
    NEW YEAR'S EVE
    ------------------------------------------------------------ */
 window.NYE = {

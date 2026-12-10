@@ -48,7 +48,7 @@ window.A_EXTRAS = {
   "2026-12-28": {
     swaps: [
       { when: "Ice cave tour cancelled", label: "Fjallsárlón + Þórbergssetur", replaces: "Vatnajökull cave (3 h)", detail: "The quieter lagoon 10 km west, then the museum at your hotel door. You lose the cave; you keep the day, and you claim the refund.", km: -20, min: -120, tone: "indoor" },
-      { when: "Route 1 closed at Kirkjubæjarklaustur", label: "Stay in Vík", replaces: "Hali (2 nights)", detail: "Do not drive into a closure. Take the Katla ice cave from Vík tomorrow instead — smaller cave, no 4-hour drive, same volcano.", km: -190, min: -225, tone: "shorter" },
+      { when: "Route 1 closed at Kirkjubæjarklaustur", label: "Stay in Vík", replaces: "the lagoon hotel (2 nights)", detail: "Do not drive into a closure. Take the Katla ice cave from Vík tomorrow instead — smaller cave, no 4-hour drive, same volcano.", km: -190, min: -225, tone: "shorter" },
       { when: "You need to break the drive", label: "Klaustur pool, 45 min", replaces: "A petrol-station coffee", detail: "Halfway across the sandur, the only warm water for 100 km. It turns a 3h45 transfer into two bearable halves.", km: 2, min: 45, tone: "longer" },
       { when: "You arrive at 10:30, before the tour", label: "Fjallsárlón first", replaces: "Waiting in the car park", detail: "Ten minutes west, free parking, glacier tongue at the water. Better use of the hour than the Jökulsárlón toilet queue.", km: 20, min: 45, tone: "longer" },
       { when: "Diamond Beach is under water", label: "Lagoon east side", replaces: "Diamond Beach", detail: "If the tide and wind are up, the beach is not safe. The east bank of the lagoon gives you the same ice, from above the waterline.", km: 2, min: 20, tone: "shorter" },
@@ -65,7 +65,7 @@ window.A_EXTRAS = {
       { when: "Snow or ice on the Skaftafell path", label: "Skip Skaftafell", replaces: "Skaftafell (60 min)", detail: "The visitor centre still works as a warm stop. The glacier overlook is a gritted path — if it is not, do not go up it.", km: 0, min: -60, tone: "shorter" },
       { when: "You brought spikes and it's calm", label: "Svartifoss after all", replaces: "The short glacier loop", detail: "1.5 km up, 200 m of climb, basalt columns. This is the hike route C is built around — you can borrow it for one morning.", km: 0, min: 75, tone: "longer" },
       { when: "It is completely clear at 12:00", label: "Vestrahorn detour", replaces: "A second lagoon visit", detail: "90 minutes east past Höfn for the most dramatic mountain in the south-east. Only worth it with visibility — otherwise it's three hours of gravel for fog.", km: 141, min: 170, tone: "longer" },
-      { when: "Everything is closed and it's snowing", label: "Hotel + museum", replaces: "The whole afternoon", detail: "Þórbergssetur, a long lunch, and the aurora alarm. This is the day the second night at Hali was booked for.", km: 0, min: -90, tone: "indoor" },
+      { when: "Everything is closed and it's snowing", label: "Hotel + museum", replaces: "The whole afternoon", detail: "Þórbergssetur, a long lunch, and the aurora alarm. This is the day the second night by the lagoon was booked for.", km: 0, min: -90, tone: "indoor" },
       { when: "You want one more soak", label: "Klaustur pool on the way back", replaces: "Nothing — it's 40 km west", detail: "Only if you are already heading west; otherwise it's a 80 km round trip for a hot pot.", km: 80, min: 90, tone: "longer" },
     ],
     night: [
@@ -76,10 +76,10 @@ window.A_EXTRAS = {
 
   "2026-12-30": {
     swaps: [
-      { when: "Snow between Hali and Vík", label: "Straight to Vík", replaces: "Fjaðrárgljúfur (45 min)", detail: "The canyon's access road is the first thing to go. Skipping it saves 50 minutes and one narrow, unsalted track.", km: -2, min: -50, tone: "shorter" },
+      { when: "Snow between the lagoon and Vík", label: "Straight to Vík", replaces: "Fjaðrárgljúfur (45 min)", detail: "The canyon's access road is the first thing to go. Skipping it saves 50 minutes and one narrow, unsalted track.", km: -2, min: -50, tone: "shorter" },
       { when: "You left early and the road is dry", label: "Dverghamrar + Kirkjugólf", replaces: "Nothing — both are roadside", detail: "Two five-minute stops on Route 1: curved basalt columns and a 'church floor' of hexagonal pillars. Almost nobody stops.", km: 2, min: 30, tone: "longer" },
       { when: "Clear sky and you have energy", label: "Hjörleifshöfði", replaces: "An early check-in", detail: "A 221 m cape with a viking grave, 45 minutes up. The roughest track on the route — only in dry, calm weather.", km: 14, min: 105, tone: "longer" },
-      { when: "Route 1 closes while you're out", label: "Stay at Hali", replaces: "Vík tonight", detail: "One more night at Hali and a 04:00 decision about New Year's Eve. Better than driving into a closure at 16:00.", km: -208, min: -235, tone: "shorter" },
+      { when: "Route 1 closes while you're out", label: "Stay by the lagoon", replaces: "Vík tonight", detail: "One more night by the lagoon and a 04:00 decision about New Year's Eve. Better than driving into a closure at 16:00.", km: -208, min: -235, tone: "shorter" },
       { when: "You arrive in Vík at 13:45 with light left", label: "Dyrhólaey first, check-in later", replaces: "Lunch first", detail: "Sunset is 15:35. The arch and the lighthouse beat a sandwich — eat afterwards, in the dark, where it's warm.", km: 20, min: 45, tone: "longer" },
     ],
     night: [

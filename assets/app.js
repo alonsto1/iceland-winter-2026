@@ -570,15 +570,14 @@
       });
     }
 
-    if (state.layers.stays) {
-      STAYS.filter((s) => !isBookedStay(s) && s.nights.some((n) => dates.has(n))).forEach((s) => {
-        L.marker([s.lat, s.lng], { icon: pinIcon("#f2d16b", "🛏") })
+    if (state.layers.stays && window.BOOKINGS) {
+      BOOKINGS.filter((b) => dates.has(b.date)).forEach((b) => {
+        L.marker([b.lat, b.lng], { icon: pinIcon("#f2d16b", "\ud83d\udecc") })
           .addTo(state.layerGroup)
           .bindPopup(
-            "<h4>" + esc(s.name) + "</h4><p>" + esc(s.town) + " · " + esc(s.tier) + "</p>" +
-            '<div class="pop-meta">€' + s.lo + "–" + s.hi + " / night</div>" +
-            '<div style="margin-top:8px"><a href="https://www.booking.com/searchresults.html?ss=' +
-            encodeURIComponent(s.booking) + '" target="_blank" rel="noopener">Check availability →</a></div>'
+            "<h4>" + esc(b.hotel) + "</h4><p>" + esc(b.area) + "</p>" +
+            '<div class="pop-meta">night ' + b.night + " · booked</div>" +
+            '<div style="margin-top:8px"><a href="' + navLink(b.lat, b.lng) + '" target="_blank" rel="noopener">Open in Maps \u2192</a></div>'
           );
       });
     }
@@ -614,139 +613,50 @@
   }
 
   /* ---------------- stays ---------------- */
-  // Nights the traveller has already booked: 25 Dec (Keflavík) and 31 Dec
-  // (Reykjavík). Properties that only cover those nights are not suggestions
-  // any more — they are done, so the site stops offering them.
-  const BOOKED_NIGHTS = new Set(["2026-12-25", "2026-12-31"]);
-  const isBookedStay = (s) => s.nights.length > 0 && s.nights.every((n) => BOOKED_NIGHTS.has(n));
-
-  function livePrice(stayId, cin, cout) {
-    if (!window.PRICES || !PRICES.hotels) return null;
-    const h = PRICES.hotels[stayId];
-    if (!h || !h.rates) return null;
-    const r = h.rates[cin + "|" + cout];
-    return r && !r.error ? r : null;
-  }
-
-  function liveBadge(stay, cin, cout) {
-    const p = livePrice(stay.id, cin, cout);
-    if (!p) return '<span class="live-na">no live rate</span>';
-    return (
-      '<span class="live-price" title="' + esc(p.room + " · " + p.board) + '">€' + p.amount.toFixed(0) +
-      ' <i>€' + p.perNight.toFixed(0) + "/night</i></span>"
-    );
-  }
-
-  const BASE_TOWN = { "Vík í Mýrdal": "Vík", "Keflavík": "Keflavík", "Flúðir": "Flúðir", "Hali": "Hali", "Reykjavík": "Reykjavík" };
-  const TOWN_BACKUPS = { "Flúðir": ["Selfoss", "Hella"], "Hali": ["Höfn"] };
-  const BACKUP_NOTE = { "Selfoss": "20 min from Flúðir", "Hella": "30 min from Flúðir", "Höfn": "60 km east of Hali" };
-
-  /** Consecutive nights with the same base = one booking block. */
-  function routeStayBlocks() {
-    const days = daysFor(state.route).filter((d) => d.base && d.base !== "—" && d.date !== "2027-01-01");
-    const blocks = [];
-    let cur = null;
-    days.forEach((d) => {
-      if (cur && cur.base === d.base && nextDay(cur.out) === d.date) {
-        cur.out = d.date;
-        cur.n += 1;
-      } else {
-        cur = { base: d.base, town: BASE_TOWN[d.base] || d.base, in: d.date, out: d.date, n: 1 };
-        blocks.push(cur);
-      }
-    });
-    return blocks;
-  }
-
-  function renderLiveSummary() {
-    const box = $("#liveBox");
-    if (!box) return;
-    if (!window.PRICES) { box.innerHTML = ""; return; }
-
-    const blocks = routeStayBlocks().filter((b) => !BOOKED_NIGHTS.has(b.in));
-    const totalNights = blocks.reduce((a, b) => a + b.n, 0);
-    let covered = 0;
-    let total = 0;
-
-    blocks.forEach((b) => {
-      const cout = nextDay(b.out);
-      const towns = [b.town].concat(TOWN_BACKUPS[b.town] || []);
-      let best = null;
-      STAYS.filter((s) => towns.indexOf(s.town) !== -1).forEach((s) => {
-        const p = livePrice(s.id, b.in, cout);
-        if (p && (best === null || p.perNight < best)) best = p.perNight;
-      });
-      if (best !== null) {
-        covered += b.n;
-        total += best * b.n;
-      }
-    });
-
-    box.innerHTML =
-      '<div class="live-inner"><div class="live-badge">LIVE</div><div class="live-text">' +
-      "<b>" + covered + " of " + totalNights + " nights priced right now</b>" +
-      "<span>Cheapest double room per block: <b>€" + Math.round(total).toLocaleString("en-US") +
-      "</b> for those " + covered + " night(s), " + esc(PRICES.occupancy) + ". Checked " + esc(PRICES.checkedAt) + ".</span>" +
-      '<span class="live-warn">Sandbox inventory via ' + esc(PRICES.source) +
-      ". Indicative only — confirm before booking. Vík rates look roughly double typical winter pricing, and Hali Country Hotel is not in the inventory (Höfn shown instead).</span>" +
-      "</div></div>";
-  }
-
+  // Every night is booked now, so this page stopped being a shopping list.
+  // It shows the seven confirmed nights (window.BOOKINGS) and one backup per
+  // night for the case where weather forces a move (window.BACKUPS).
   function renderStays() {
-    if (!$("#stayGroups")) return;
-    renderLiveSummary();
-    const blocks = routeStayBlocks();
-    const visible = blocks.filter((b) => !BOOKED_NIGHTS.has(b.in));
+    renderBookings();
+    renderBackups();
+  }
 
-    $("#stayFilters").innerHTML = ["all", "budget", "mid", "comfort"]
-      .map((t) => '<button class="chip' + (state.stayTier === t ? " on" : "") + '" data-tier="' + t + '">' +
-        (t === "all" ? "All price ranges" : t.charAt(0).toUpperCase() + t.slice(1)) + "</button>").join("");
-
-    const bookedCount = blocks.length - visible.length;
-    $("#stayCount").textContent =
-      visible.length + " booking block(s) · " + visible.reduce((a, b) => a + b.n, 0) + " nights to book" +
-      (bookedCount ? " · " + bookedCount + " night(s) already booked" : "");
-
-    $("#stayGroups").innerHTML = visible.map((b) => {
-      const cout = nextDay(b.out);
-      const towns = [b.town].concat(TOWN_BACKUPS[b.town] || []);
-      let items = STAYS.filter((s) => towns.indexOf(s.town) !== -1);
-      if (state.stayTier !== "all") items = items.filter((s) => s.tier === state.stayTier);
-      items = items.slice().sort((a, c) => (a.town === b.town ? 0 : 1) - (c.town === b.town ? 0 : 1));
-
-      if (!items.length) return "";
-
-      const cards = items.map((s) => {
-        const isBackup = s.town !== b.town;
-        return (
-          '<div class="stay-card"><div class="stay-top"><h4>' + esc(s.name) + "</h4>" +
-          '<span class="stay-price">€' + s.lo + "–" + s.hi + "</span></div>" +
-          (s.tier === "comfort" ? '<span class="stay-badge">comfort</span>' : "") +
-          (s.flex ? '<span class="stay-badge flex">free cancellation</span>' : '<span class="stay-badge rigid">non-refundable likely</span>') +
-          (isBackup ? '<span class="stay-badge backup">backup · ' + esc(BACKUP_NOTE[s.town] || s.town) + "</span>" : "") +
-          '<p class="stay-notes he" dir="rtl">' + esc(s.note_he) + "</p>" +
-          '<div class="stay-runs"><div class="run">' +
-          '<span class="run-dates">' + esc(isoDM(b.in)) + " → " + esc(isoDM(cout)) + " <i>" + b.n + "n</i></span>" +
-          liveBadge(s, b.in, cout) +
-          '<span class="run-links">' +
-          '<a class="btn tiny ghost" href="' + bookingUrl(s, b.in, cout) + '" target="_blank" rel="noopener">Booking ↗</a>' +
-          '<a class="btn tiny ghost" href="' + airbnbUrl(s.town, b.in, cout) + '" target="_blank" rel="noopener">Airbnb ↗</a>' +
-          "</span></div></div>" +
-          '<div class="stay-actions"><a class="btn tiny ghost" href="' + navLink(s.lat, s.lng) + '" target="_blank" rel="noopener">Map</a></div></div>'
-        );
-      }).join("");
-
+  function renderBookings() {
+    const box = $("#bookingsGrid");
+    if (!box || !window.BOOKINGS) return;
+    const list = BOOKINGS.slice().sort((a, b) => a.date.localeCompare(b.date));
+    box.innerHTML = list.map((b) => {
+      const out = nextDay(b.date);
       return (
-        '<section><div class="stay-group-head"><h3>' + esc(b.town) + "</h3><span>" +
-        esc(isoDM(b.in)) + " → " + esc(isoDM(cout)) + " · <b>" + b.n + (b.n > 1 ? " nights" : " night") + "</b> · " +
-        items.length + " options</span></div>" +
-        '<div class="stay-grid">' + cards + "</div></section>"
+        '<article class="book-card' + (b.tbc ? " tbc" : "") + '">' +
+        '<div class="book-head"><div class="book-date"><b>' + esc(isoDM(b.date)) + "</b>" +
+        "<span>→ " + esc(isoDM(out)) + "</span></div>" +
+        '<span class="book-night">night ' + b.night + "</span></div>" +
+        '<h4 class="book-hotel">' + esc(b.hotel) + "</h4>" +
+        '<p class="book-area">' + esc(b.area) + "</p>" +
+        '<p class="book-note he" dir="rtl">' + esc(b.note_he) + "</p>" +
+        '<div class="book-foot"><span class="book-badge ok">booked</span>' +
+        (b.tbc ? '<span class="book-badge tbc">name to confirm</span>' : "") +
+        (b.repeat ? '<span class="book-badge rep">same room, second night</span>' : "") +
+        '<a class="btn tiny ghost" href="' + navLink(b.lat, b.lng) + '" target="_blank" rel="noopener">Map ↗</a>' +
+        "</div></article>"
       );
     }).join("");
+    const count = $("#bookCount");
+    if (count) count.textContent = list.length + " nights · all booked · nothing left to reserve";
+  }
 
-    $$("#stayFilters .chip").forEach((b2) =>
-      b2.addEventListener("click", () => { state.stayTier = b2.dataset.tier; renderStays(); })
-    );
+  function renderBackups() {
+    const box = $("#backupList");
+    if (!box || !window.BACKUPS) return;
+    box.innerHTML = BACKUPS.map((b) =>
+      '<div class="backup-card"><div class="backup-top"><b>' + esc(b.name) + "</b>" +
+      '<span class="backup-town">' + esc(b.town) + "</span></div>" +
+      '<span class="backup-night">' + esc(isoDM(b.night)) + "</span>" +
+      '<p class="he" dir="rtl">' + esc(b.why_he) + "</p>" +
+      '<a class="btn tiny ghost" href="https://www.booking.com/searchresults.html?ss=' +
+      encodeURIComponent(b.booking || b.name) + '" target="_blank" rel="noopener">Check ↗</a></div>'
+    ).join("");
   }
 
   /* ---------------- attractions ---------------- */
@@ -989,7 +899,7 @@
     const s = routeStats(state.route);
     const pax = state.pax;
     const rooms = Math.ceil(pax / 2);
-    const nights = 7 - BOOKED_NIGHTS.size;
+    const nights = 7;  // all seven nights are booked now
     const foodMult = [1, 1.15, 1.45, 1.85][state.food];
 
     const hotel = t.hotel * nights * rooms;
@@ -1006,7 +916,7 @@
     $("#foodVal").textContent = c.foodLabel[state.food];
 
     $("#costTable").innerHTML =
-      '<div class="cost-row"><span>Accommodation<span class="sub">' + rooms + " room(s) × " + nights + " nights × €" + t.hotel + "</span></span><b>€" + hotel.toLocaleString("en-US") + "</b></div>" +
+      '<div class="cost-row"><span>Accommodation<span class="sub">' + rooms + " room(s) × " + nights + " nights × €" + t.hotel + " (estimate — already booked)</span></span><b>€" + hotel.toLocaleString("en-US") + "</b></div>" +
       '<div class="cost-row"><span>Food & drink<span class="sub">' + c.foodLabel[state.food] + " · €" + t.food + " pp/day</span></span><b>€" + food.toLocaleString("en-US") + "</b></div>" +
       '<div class="cost-row"><span>4x4 rental<span class="sub">' + state.carDays + " days × €" + t.car + " incl. gravel/ash cover</span></span><b>€" + car.toLocaleString("en-US") + "</b></div>" +
       '<div class="cost-row"><span>Fuel<span class="sub">' + Math.round(s.totalKm) + " km × €" + c.fuelPerKm + "/km</span></span><b>€" + fuel + "</b></div>" +

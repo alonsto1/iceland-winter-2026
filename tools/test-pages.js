@@ -5,7 +5,7 @@ const BASE = process.argv[2] || "http://127.0.0.1:8099/";
 const PAGES = [
   ["index.html", ".fact", "explore-card"],
   ["itinerary.html", ".day", null],
-  ["stays.html", ".stay-card", "liveBox"],
+  ["stays.html", ".book-card", ".backup-card"],
   ["attractions.html", ".pcard", null],
   ["springs.html", ".spring", null],
   ["nye.html", ".nye-step", null],

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Stays & live prices · Iceland Winter Road Trip</title>
-<meta name="description" content="Four booking blocks, live availability and dated Booking/Airbnb links." />
+<title>Stays · the seven booked nights · Iceland Winter Road Trip</title>
+<meta name="description" content="Seven confirmed nights, hotel by hotel, plus one weather backup per night." />
 <meta name="theme-color" content="#050b12" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2337e0c1'/%3E%3Cpath d='M4 17l5-9 3 5 2-3 3 7z' fill='%2304120f'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Heebo:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-<link rel="stylesheet" href="assets/styles.css?v=20261209a" />
+<link rel="stylesheet" href="assets/styles.css?v=20261210a" />
 </head>
 <body data-page="stays">
 
@@ -44,18 +44,25 @@
 <section class="section" id="stays">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker">05 — Where to sleep</p>
-        <h2>Beds, ranked by location first</h2>
-        <p class="sec-sub he" dir="rtl">בחורף, מיקום מנצח מחיר. לישון 20 דקות מהאטרקציה שווה יותר מחדר זול יותר באמצע שום מקום. המחירים הם הערכה לטווח סוף דצמבר לחדר זוגי — תמיד לאמת בהזמנה. <b>25.12 בקפלאוויק ו־31.12 ברייקיאוויק כבר סגורים</b>, ולכן הם הוסרו מההצעות.</p>
+        <p class="kicker">05 — Where you sleep</p>
+        <h2>Seven nights, all booked</h2>
+        <p class="sec-sub he" dir="rtl">הלינות סגורות. <b>25.12 קפלאוויק · 26.12 The Hill Hotel, פלוּדיר · 27.12 רבע שעה מערבה מ־Vík · 28–29.12 Fosshotel Glacier Lagoon · 30.12 Hotel Katla, Höfðabrekka · 31.12 רייקיאוויק.</b> שישה מלונות בשבעה לילות — רק הגלסייר חוזר על עצמו. מתחת לרשימה יש חלופה אחת לכל לילה, למקרה שמזג האוויר יכריח אתכם לזוז.</p>
       </div>
       <div class="live-box" id="liveBox"></div>
       <div class="stay-controls">
-        <div class="chip-row" id="stayFilters"></div>
-        <span class="muted small" id="stayCount"></span>
+        <span class="muted small" id="bookCount"></span>
       </div>
-      <div class="stay-groups" id="stayGroups"></div>
+      <div class="book-grid" id="bookingsGrid"></div>
+
+      <div class="sec-head mt">
+        <p class="kicker">Backups</p>
+        <h2>If the weather moves you</h2>
+        <p class="sec-sub he" dir="rtl">אלה לא המלצות — אלה תוכניות ב׳. כל אחת מהן נבחרה לפי המרחק מכביש 1 וממה שנשאר פתוח בדצמבר. אם מגיעים למצב שצריך אותן, יודעים את זה בבוקר, לפני שיוצאים מהמלון.</p>
+      </div>
+      <div class="backup-grid" id="backupList"></div>
+
       <div class="callout warn mt he" dir="rtl">
-        <b>נשארו חמישה לילות להזמין:</b> 26–27 בפלוּדיר, 27 ו־30 ב־Vík, 28–29 בהאלי או הופן. הזמינו עם ביטול חינם בכל מקום שאפשר — זה ביטוח החורף האמיתי, ושווה יותר מחדר זול ב־30 יורו.
+        <b>מה שזז זה היום, לא הלילה:</b> הלינות קבועות, ולכן כל חלופה כאן נמצאת במרחק נסיעה קצר — לא בצד השני של האי. ההחלטה מתקבלת בבוקר, לפי <b>road.is</b> ו־<b>vedur.is</b>, ולא באמצע היום.
       </div>
     </div>
   </section>
@@ -75,16 +82,16 @@
 <div class="toast" id="toast" hidden></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="assets/images.js?v=20261209a"></script>
-<script src="assets/data.js?v=20261209a"></script>
-<script src="assets/site-config.js?v=20261209a"></script>
-<script src="assets/data-extra.js?v=20261209a"></script>
-<script src="assets/data-places-extra.js?v=20261209a"></script>
-<script src="assets/data-route-a.js?v=20261209a"></script>
-<script src="assets/data-gems.js?v=20261209a"></script>
-<script src="assets/prices.js?v=20261209a"></script>
-<script src="assets/geo.js?v=20261209a"></script>
-<script src="assets/sun.js?v=20261209a"></script>
-<script src="assets/app.js?v=20261209a"></script>
+<script src="assets/images.js?v=20261210a"></script>
+<script src="assets/data.js?v=20261210a"></script>
+<script src="assets/site-config.js?v=20261210a"></script>
+<script src="assets/data-extra.js?v=20261210a"></script>
+<script src="assets/data-places-extra.js?v=20261210a"></script>
+<script src="assets/data-route-a.js?v=20261210a"></script>
+<script src="assets/data-gems.js?v=20261210a"></script>
+<script src="assets/prices.js?v=20261210a"></script>
+<script src="assets/geo.js?v=20261210a"></script>
+<script src="assets/sun.js?v=20261210a"></script>
+<script src="assets/app.js?v=20261210a"></script>
 </body>
 </html>
