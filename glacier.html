@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Glacier tours · Vatnajökull compared · Iceland Winter Road Trip</title>
+<meta name="description" content="Ice cave, glacier hike, ice climbing and snowmobile tours around Vatnajökull, compared by hours, price, group size and how extreme they actually are." />
+<meta name="theme-color" content="#050b12" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2337e0c1'/%3E%3Cpath d='M4 17l5-9 3 5 2-3 3 7z' fill='%2304120f'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Heebo:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="stylesheet" href="assets/styles.css?v=20261211a" />
+</head>
+<body data-page="glacier">
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18l5-9 3 5 2-3 3 7z"/><circle cx="17.5" cy="5.5" r="2"/></svg>
+      </span>
+      <span class="brand-text"><b>ICELAND</b><i>winter 2026/27</i></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html" data-nav="summary">Overview</a>
+      <a href="itinerary.html" data-nav="itinerary">Itinerary</a>
+      <a href="glacier.html" data-nav="glacier">Glacier</a>
+      <a href="stays.html" data-nav="stays">Stays</a>
+      <a href="attractions.html" data-nav="attractions">Attractions</a>
+      <a href="springs.html" data-nav="springs">Hot springs</a>
+      <a href="nye.html" data-nav="nye">New Year</a>
+      <a href="essentials.html" data-nav="essentials">Essentials</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="btn icon" id="menuBtn" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden></div>
+</header>
+
+<main class="subpage">
+<section class="section" id="glacier">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">06 — Two nights, one ice cap</p>
+      <h2>Eight ways onto Vatnajökull</h2>
+      <p class="sec-sub he" dir="rtl" id="glIntro"></p>
+    </div>
+
+    <div class="reality-grid" id="glReality"></div>
+
+    <div class="sec-head mt">
+      <p class="kicker">Side by side</p>
+      <h2>The comparison</h2>
+      <p class="sec-sub he" dir="rtl">מיון: מהקצר לקצר־בינוני. „דרייב” = דקות נסיעה מהמלון (Fosshotel Glacier Lagoon). „אקסטרים” הוא דירוג שלי 1–5, לפי כמה הפעילות דורשת אומץ ומאמץ — לא לפי כמה היא מרשימה בתמונות.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="cmp gl-table" id="glTable"></table>
+    </div>
+
+    <div class="sec-head mt">
+      <p class="kicker">In detail</p>
+      <h2>What each one actually is</h2>
+    </div>
+    <div class="gl-cards" id="glCards"></div>
+
+    <div class="sec-head mt">
+      <p class="kicker">The call</p>
+      <h2>What I would book for 28–29 Dec</h2>
+      <p class="sec-sub he" dir="rtl">שני הימים כבר קיימים במסלול, ולכן ההמלצה כאן היא לא „הטיול הטוב ביותר” אלא <b>הטיול הנכון לכל חלון זמן</b>. יום ההגעה קצר, היום השני שלם.</p>
+    </div>
+    <div class="plan-grid" id="glPlan"></div>
+
+    <div class="card pad mt">
+      <h3 class="card-title">Before you book — six things that matter</h3>
+      <ul class="clean gl-notes" id="glNotes"></ul>
+    </div>
+
+    <div class="card pad mt">
+      <h3 class="card-title">Sources</h3>
+      <p class="muted small">Every number on this page comes from one of these. Prices and seasons were read on 11 Dec 2026 and change with demand.</p>
+      <ul class="clean gl-sources" id="glSources"></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <b>Iceland — Winter Road Trip Planner</b>
+      <p class="muted small">25 Dec 2026 – 1 Jan 2027 · Keflavík → Golden Circle → South Coast → Vatnajökull → Reykjavík</p>
+    </div>
+    <div class="footer-links">
+      <a href="itinerary.html">Itinerary</a><a href="glacier.html">Glacier</a><a href="stays.html">Stays</a><a href="essentials.html">Safety</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/images.js?v=20261211a"></script>
+<script src="assets/data.js?v=20261211a"></script>
+<script src="assets/site-config.js?v=20261211a"></script>
+<script src="assets/data-extra.js?v=20261211a"></script>
+<script src="assets/data-places-extra.js?v=20261211a"></script>
+<script src="assets/data-route-a.js?v=20261211a"></script>
+<script src="assets/data-gems.js?v=20261211a"></script>
+<script src="assets/data-glacier.js?v=20261211a"></script>
+<script src="assets/prices.js?v=20261211a"></script>
+<script src="assets/geo.js?v=20261211a"></script>
+<script src="assets/sun.js?v=20261211a"></script>
+<script src="assets/app.js?v=20261211a"></script>
+</body>
+</html>

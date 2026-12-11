@@ -6,6 +6,7 @@ const PAGES = [
   ["index.html", ".fact", "explore-card"],
   ["itinerary.html", ".day", null],
   ["stays.html", ".book-card", ".backup-card"],
+  ["glacier.html", ".gl-card", "#glTable tbody tr"],
   ["attractions.html", ".pcard", null],
   ["springs.html", ".spring", null],
   ["nye.html", ".nye-step", null],
